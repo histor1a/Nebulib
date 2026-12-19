@@ -1,6 +1,6 @@
 # Adding papers and organizing a library
 
-English · [简体中文](guide.zh.md) · [Installation](../README.md#installation) · [Data sources and privacy](../README.md#what-needs-an-external-service)
+English · [Simplified Chinese](guide.zh.md) · [Installation](../README.md#installation) · [Data sources and privacy](../README.md#what-needs-an-external-service)
 
 ## Add a PDF
 

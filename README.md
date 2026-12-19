@@ -1,6 +1,6 @@
 # Nebulib
 
-English · [简体中文](docs/zh.md)
+English · [Simplified Chinese](docs/zh.md)
 
 Explore your research library as a star map in Obsidian. Each paper is a star. Select a cluster to explore a field, follow a citation to a related paper, or open the note behind a star.
 
@@ -14,7 +14,7 @@ The desktop plugin runs locally. You can browse notes and add PDFs without Pytho
 
 **[Try the demo vault](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-demo-0.7.39.zip) · [Download the plugin](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-0.7.39.zip) · [Release notes](https://github.com/histor1a/Nebulib/releases/tag/0.7.39)**
 
-English is the default. Switch in **Settings → Nebulib → Language / 语言**. Save edits first. The map reopens in your selected language. Your notes, classification rules and custom names stay unchanged. Re-enable the plugin if command names or the ribbon tooltip still use the previous language.
+English is the default. Switch in **Settings → Nebulib → Language**. Save edits first. The map reopens in your selected language. Your notes, classification rules and custom names stay unchanged. Re-enable the plugin if command names or the ribbon tooltip still use the previous language.
 
 1. Download the **demo vault** (`nebulib-demo-<version>.zip`) or the **plugin** (`nebulib-<version>.zip`) from the same release. GitHub's source archives are for development.
 2. **To try the demo**, extract the archive including hidden folders. Open `Nebulib Demo` as a vault in Obsidian. You should see `literature` and `fulltext` at the top level.
