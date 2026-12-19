@@ -1,6 +1,10 @@
+# Nutstore attachment checks
+
+For a personal library configure Zotero desktop with your own Nutstore WebDAV account and dedicated app password. Keep secrets outside chat and the vault. Let Zotero perform synchronization. Use the setup command below and request permission before --web or --dav. The latter downloads the selected attachment archive for local comparison. Report local, metadata and remote status separately. Do not upload a second copy.
+
 # 坚果云版 · 个人文库附件同步
 
-先确认使用个人文库。如需联网核对题录，请按 [Zotero 配置](zotero.md) 配置自己的 Zotero Web API Key。群组库不支持这种 WebDAV 附件同步。示例练习及本地模式都无需联网。
+先确认使用个人文库。如需联网核对题录，请按 [Zotero 配置](../../../skills/nebulib-ingest/references/zotero.md) 配置自己的 Zotero Web API Key。群组库不支持这种 WebDAV 附件同步。示例练习及本地模式都无需联网。
 
 ## 首次设置
 
@@ -17,7 +21,7 @@ python -B -X utf8 scripts/nutstore_check.py --setup
 python -B -X utf8 scripts/nutstore_check.py --zotero-dir "Z" --parent P --attachment A --web --dav
 ```
 
-Z、P、A 见 [Zotero 配置](zotero.md)。可省略 --web 或 --dav 分项核验。--dav 会消耗下载流量，从坚果云读取指定附件压缩包，在内存中比较文件哈希。仅支持单文件压缩包，上限 256 MiB，过大或格式不符改为人工核对。出现 HTTP 401、403、404、429、未核实或内容不同，分别检查凭据、权限、同步进度、限流和附件版本。禁止为消除报错重传或覆盖文件。
+Z、P、A 见 [Zotero 配置](../../../skills/nebulib-ingest/references/zotero.md)。可省略 --web 或 --dav 分项核验。--dav 会消耗下载流量，从坚果云读取指定附件压缩包，在内存中比较文件哈希。仅支持单文件压缩包，上限 256 MiB，过大或格式不符改为人工核对。出现 HTTP 401、403、404、429、未核实或内容不同，分别检查凭据、权限、同步进度、限流和附件版本。禁止为消除报错重传或覆盖文件。
 
 回执分别报告本地 PDF 可读、Zotero 题录关系、坚果云远端文件一致、其他设备验证情况。只有 remote_pdf_matches 表示远端字节与本地匹配，不能据此断言所有设备同步完成。离线或未授权时如实写“未核验”。
 

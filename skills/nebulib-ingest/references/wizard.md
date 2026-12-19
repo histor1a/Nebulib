@@ -1,3 +1,9 @@
+# Agree on a taxonomy
+
+Survey existing groups and constraints. Compare at least two plausible arrangements using real overlaps, sample counts and ambiguous cases. Clusters represent fields and constellations represent narrower branches. Preserve stable identifiers. Put trial assignments in sample and distinguish unassessed branches from explicit empty arrays.
+
+Preview `N wizard --vault V --proposal draft.json`. Show the user proposed rules, affected records and unresolved cases. Wait for explicit approval of this exact preview. Then repeat with `--accept TOKEN --apply` using the returned token. Preview changes again if the inputs change.
+
 # 首次建库和调整
 
 ## 先看已有材料

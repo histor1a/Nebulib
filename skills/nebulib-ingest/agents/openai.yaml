@@ -1,4 +1,4 @@
 interface:
-  display_name: "Nebulib 入库与分类向导"
-  short_description: "在 Obsidian 里精读文献、协商星团和星座规则，并按证据增量归类"
-  default_prompt: "请用 $nebulib-ingest 将我指定的论文纳入 Nebulib，先完成全文与精读，再沿用现有分类或带我设计首套规则。"
+  display_name: "Nebulib reading and classification"
+  short_description: "Read papers and design evidence-based groups in Obsidian"
+  default_prompt: "Use $nebulib-ingest to read the selected papers, then follow existing rules or help me design the first classification."

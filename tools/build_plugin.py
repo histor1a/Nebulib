@@ -20,6 +20,10 @@ ui = ui.replace("require('./nebulib-draft')", "(()=>{const module={exports:{}};\
 ui = ui.replace("require('./nebulib-graph')", "(()=>{const module={exports:{}};\n" + graph + "\nreturn module.exports;})()")
 main = main.replace("require('./nebulib-graph')", "(()=>{const module={exports:{}};\n" + graph + "\nreturn module.exports;})()")
 main = main.replace("require('./nebulib-ui')", "(()=>{const module={exports:{}};\n" + ui + "\nreturn module.exports;})()")
+# Share the language selection across both graph instances and the view.
+lang = (src / 'nebulib-i18n.js').read_text(encoding='utf-8')
+main = main.replace("require('./nebulib-i18n')", "sharedLocale")
+main = "const sharedLocale=(()=>{const module={exports:{}};\n" + lang + "\nreturn module.exports;})();\n" + main
 (out / 'main.js').write_bytes(main.encode('utf-8'))
 for name in ('manifest.json', 'styles.css'):
     shutil.copy2(src / name, out / name)

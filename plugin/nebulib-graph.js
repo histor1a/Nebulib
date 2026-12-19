@@ -1,9 +1,10 @@
 /* Deterministic graph geometry. Publication time is a lens, never a citation. */
 (function(scope){
 'use strict';
+const locale=typeof module!=='undefined'?require('./nebulib-i18n'):scope.NebulibLocale;
 const slots=typeof module!=='undefined'?require('./nebulib-slots'):scope.NebulibSlots;
-const defaultDispositions={assigned:'已归属星团',common:'基础与共性',needs_source_check:'待核归属'};
-const defaultConfidenceLabels={confirmed:'证据已核实',provisional:'暂定归属',route_inferred:'依据待补证',stale:'源笔记已变化'};
+const defaultDispositions={get assigned(){return locale.text("Assigned","已归属星团")},get common(){return locale.text("Shared foundations","基础与共性")},get needs_source_check(){return locale.text("Needs review","待核归属")}};
+const defaultConfidenceLabels={get confirmed(){return locale.text("Evidence verified","证据已核实")},get provisional(){return locale.text("Provisional","暂定归属")},get route_inferred(){return locale.text("Evidence pending","依据待补证")},get stale(){return locale.text("Source note changed","源笔记已变化")}};
 function normalizeTaxonomy(taxonomy){
  if(!taxonomy||typeof taxonomy!=='object')return null;
  return {
@@ -17,7 +18,11 @@ function normalizeTaxonomy(taxonomy){
   mapped_manual_tags:Array.isArray(taxonomy.mapped_manual_tags)?taxonomy.mapped_manual_tags.map(String).filter(Boolean):[]
  };
 }
-function clusterLabels(taxonomy){const t=normalizeTaxonomy(taxonomy);return Object.fromEntries((t?.clusters||[]).map(c=>[c.code,c.label||c.code]));}
+function localizedLabel(c){
+ const pair=c.localized_label;
+ return pair&&pair.en===c.label&&typeof pair.zh==='string'?locale.text(pair.en,pair.zh):c.label;
+}
+function clusterLabels(taxonomy){const t=normalizeTaxonomy(taxonomy);return Object.fromEntries((t?.clusters||[]).map(c=>[c.code,localizedLabel(c)||c.code]));}
 function clusterColors(taxonomy){const t=normalizeTaxonomy(taxonomy);return Object.fromEntries((t?.clusters||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c.color||'')).map(c=>[c.code,c.color]));}
 function pairedFacetDefs(taxonomy){return (normalizeTaxonomy(taxonomy)?.custom_facets||[]).filter(f=>f.kind==='paired'&&Array.isArray(f.subfields)&&f.subfields.length);}
 function displayValue(field,value,taxonomy=null){
@@ -42,21 +47,21 @@ function stellarProfile(n){
  return {shape,form,status};
 }
 function stellarType(n){return stellarProfile(n).shape;}
-const stellarLabels={star:'恒星',pulsar:'脉冲星',comet:'彗星', 'protostar-paper':'原恒星 · 会议论文','protostar-abstract':'原恒星 · 会议摘要','ring-star':'环星',corona:'日冕星','eccentric-star':'偏心环星'};
+const stellarLabels={get star(){return locale.text("Star","恒星")},get pulsar(){return locale.text("Pulsar","脉冲星")},get comet(){return locale.text("Comet","彗星")}, get 'protostar-paper'(){return locale.text("Protostar · Paper","原恒星 · 会议论文")},get 'protostar-abstract'(){return locale.text("Protostar · Abstract","原恒星 · 会议摘要")},get 'ring-star'(){return locale.text("Ring star","环星")},get corona(){return locale.text("Corona","日冕星")},get 'eccentric-star'(){return locale.text("Eccentric ring","偏心环星")}};
 function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return (h>>>0)/4294967296;}
-const facetLabels={manual_tags:'人工标签',clusters:'所属星团',themes:'主题',routes:'技术路线',objects:'研究对象',endpoints:'指标与结果',paper_type:'文献类型',publication_format:'发表形式',uses:'用途',teams:'团队',sources:'来源',topics:'其他标签',status:'工作状态',scope:'纳入范围'};
-const filterLabels={...facetLabels,disposition:'分类工作入口',confidence:'分类可信度',tags:'原有标签'};
+const facetLabels={get manual_tags(){return locale.text("Manual tags","人工标签")},get clusters(){return locale.text("Clusters","所属星团")},get themes(){return locale.text("Topics","主题")},get routes(){return locale.text("Methods","技术路线")},get objects(){return locale.text("Study subjects","研究对象")},get endpoints(){return locale.text("Outcomes","指标与结果")},get paper_type(){return locale.text("Paper type","文献类型")},get publication_format(){return locale.text("Publication format","发表形式")},get uses(){return locale.text("Uses","用途")},get teams(){return locale.text("Teams","团队")},get sources(){return locale.text("Sources","来源")},get topics(){return locale.text("Other tags","其他标签")},get status(){return locale.text("Status","工作状态")},get scope(){return locale.text("Scope","纳入范围")}};
+
 function buildFacetLabels(taxonomy=null){
  const t=normalizeTaxonomy(taxonomy),labels={...facetLabels};
- for(const f of t?.custom_facets||[])if(f.kind==='scalar')labels[f.key]=f.label||f.key;
+ for(const f of t?.custom_facets||[])if(f.kind==='scalar')labels[f.key]=localizedLabel(f)||f.key;
  return labels;
 }
 function buildFilterLabels(taxonomy=null){
- const t=normalizeTaxonomy(taxonomy),labels={...buildFacetLabels(t),disposition:'分类工作入口',confidence:'分类可信度',tags:'原有标签'};
+ const t=normalizeTaxonomy(taxonomy),labels={...buildFacetLabels(t),disposition:locale.text("Assignment","分类工作入口"),confidence:locale.text("Confidence","分类可信度"),tags:locale.text("Original tags","原有标签")};
  for(const f of pairedFacetDefs(t)){
-  labels[f.key+'_pair']=f.pair_label||(f.label||f.key)+'组合';
+  labels[f.key+'_pair']=f.pair_label||(f.label||f.key)+locale.text(" pair","组合");
   for(const sub of f.subfields)labels[f.key+'_'+sub.key]=sub.label||sub.key;
-  if(f.context_field)labels[f.key+'_'+f.context_field]=(f.label||f.key)+'情境';
+  if(f.context_field)labels[f.key+'_'+f.context_field]=(f.label||f.key)+locale.text(" context","情境");
  }
  return labels;
 }
@@ -71,17 +76,17 @@ function pairedValues(item,def,field){
  if(!item||typeof item!=='object')return [];
  if(field===def.key+'_pair'){
   const first=def.subfields[0],second=def.subfields[1];
-  const a=first?(Array.isArray(item[first.key])?item[first.key][0]:item[first.key])||'未知':'未知';
+  const a=first?(Array.isArray(item[first.key])?item[first.key][0]:item[first.key])||locale.text("Unknown","未知"):locale.text("Unknown","未知");
   const rawB=second?item[second.key]:null;
-  const listB=Array.isArray(rawB)?(rawB.length?rawB:['未知']):[rawB||'未知'];
+  const listB=Array.isArray(rawB)?(rawB.length?rawB:[locale.text("Unknown","未知")]):[rawB||locale.text("Unknown","未知")];
   return listB.map(v=>a+' — '+v);
  }
  if(def.context_field&&field===def.key+'_'+def.context_field)return [item[def.context_field]||'unknown'];
  for(const sub of def.subfields){
   if(field===def.key+'_'+sub.key){
    const raw=item[sub.key];
-   if(Array.isArray(raw))return raw.length?raw.map(String):['未知'];
-   return [raw?String(raw):'未知'];
+   if(Array.isArray(raw))return raw.length?raw.map(String):[locale.text("Unknown","未知")];
+   return [raw?String(raw):locale.text("Unknown","未知")];
   }
  }
  return [];
@@ -164,7 +169,7 @@ function nebulaSatellites(g,nodes){const bins=new Map();for(const n of nodes){if
 function doi(s){return String(s).trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi.org\//,'').replace(/^doi:\s*/, '');}
 function relations(notes){const edges=[],seen=new Set(),ids=new Set(notes.map(n=>n.id)),byDoi=new Map(notes.filter(n=>n.doi).map(n=>[doi(n.doi),n.id]));
  const add=e=>{const key=[e.from,e.to,e.kind,e.label].join('|');if(e.from!==e.to&&ids.has(e.to)&&!seen.has(key)){seen.add(key);edges.push(e);}};
- for(const n of notes){for(const ref of [...(n.references||[]),...(n.state?.enrichment?.references||[]).filter(r=>r.evidence&&r.source&&r.source_sha256&&['exact_doi_in_bibliography','exact_title_in_bibliography'].includes(r.method)).map(r=>r.doi)]){const target=byDoi.get(doi(ref));if(target)add({from:n.id,to:target,kind:'citation',label:'引用'});}for(const r of n.state?.relations||[])add({from:n.id,to:r.target,kind:r.kind==='citation'&&r.evidence?'citation':'manual',label:r.label});}return edges;
+ for(const n of notes){for(const ref of [...(n.references||[]),...(n.state?.enrichment?.references||[]).filter(r=>r.evidence&&r.source&&r.source_sha256&&['exact_doi_in_bibliography','exact_title_in_bibliography'].includes(r.method)).map(r=>r.doi)]){const target=byDoi.get(doi(ref));if(target)add({from:n.id,to:target,kind:'citation',label:locale.text("Citations","引用")});}for(const r of n.state?.relations||[])add({from:n.id,to:r.target,kind:r.kind==='citation'&&r.evidence?'citation':'manual',label:r.label});}return edges;
 }
 // Preserve clockwise order. A stored anchor is a preferred bearing, never
 // a fixed distance from the shared foundation. This also reads v0.7.35 slots.
@@ -239,7 +244,7 @@ function registryFor(notes,previous=null,changes=null,taxonomy=null){
  for(const n of notes){const keys=groupKeys(n,taxonomy);for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++)add(keys[i],keys[j],1);}
  for(const e of relations(notes))if(e.kind==='citation'){const a=groupKeys(byId.get(e.from),taxonomy),b=groupKeys(byId.get(e.to),taxonomy);for(const x of a)for(const y of b)add(x,y,.1/Math.max(1,a.length*b.length));}
  let options={affinities};if(changes&&!(previous?.applied_changes||[]).includes(changes.id)){
-  if(changes.schema_version!==1||!changes.id||changes.base_revision!==(previous?.revision||0))throw Error('拆分计划与布局修订不匹配');const parents=changes.parents||{},inherit={...(changes.inherit||{})};
+  if(changes.schema_version!==1||!changes.id||changes.base_revision!==(previous?.revision||0))throw Error(locale.text("Split plan does not match the current layout.","拆分计划与布局修订不匹配"));const parents=changes.parents||{},inherit={...(changes.inherit||{})};
   for(const parent of new Set(Object.values(parents)))if(!inherit[parent]&&previous?.slots[parent]&&!groups.includes(parent)){const children=Object.keys(parents).filter(k=>parents[k]===parent&&groups.includes(k)).sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0)||a.localeCompare(b));if(children.length)inherit[parent]=children[0];}
   options={...options,parents,inherit};
  }
@@ -306,7 +311,7 @@ function layout(input,registry=null,taxonomy=null){
    const across=c.x*uy-c.y*ux,disc=(room+154)**2-across**2;
    if(disc>0)radius=Math.max(radius,c.x*ux+c.y*uy+Math.sqrt(disc));
   }
-  centers.push({key:UNCLASSIFIED,label:'待核 · 未定归属',x:radius*ux,y:radius*uy,color:groupColor(UNCLASSIFIED,t),count:pending.length,visualOnly:true});
+  centers.push({key:UNCLASSIFIED,label:locale.text("Unassigned","待核 · 未定归属"),x:radius*ux,y:radius*uy,color:groupColor(UNCLASSIFIED,t),count:pending.length,visualOnly:true});
  }
  const byGroup=new Map(centers.map(g=>[g.key,g])),peripheralRadius=Math.max(0,...centers.filter(g=>!g.visualOnly).map(g=>Math.hypot(g.x,g.y)))+310;
  const bucketKey=n=>JSON.stringify([visualKeys(n,t),[3,4].includes(n.classification?.schema_version)?[]:values(n,'routes',t).slice().sort()]);
@@ -470,12 +475,12 @@ function tagEdges(nodes,filters){const byId=new Map(nodes.map(n=>[n.id,n])),seen
 // Classification organisation edges are independent of bibliography relations.
 function constellationScene(scene,catalog,taxonomy=null){
  const result={groups:[],issues:[]};if(!catalog)return result;
- if(catalog.schema_version!==1||!Array.isArray(catalog.branches)){result.issues.push('星座目录格式无效');return result;}
+ if(catalog.schema_version!==1||!Array.isArray(catalog.branches)){result.issues.push(locale.text("Invalid constellation catalog","星座目录格式无效"));return result;}
  const t=normalizeTaxonomy(taxonomy),allowedParents=t?.clusters?.length?new Set(t.clusters.map(c=>c.code)):null;
  const byId=new Map(scene.nodes.map(n=>[n.id,n])),seen=new Set();
  for(const branch of catalog.branches){
   const m=typeof branch?.id==='string'?branch.id.match(/^([A-Za-z0-9_-]+)\.[a-z0-9-]+$/):null;
-  if(!branch||!m||seen.has(branch.id)||branch.parent!==m[1]||(allowedParents&&!allowedParents.has(branch.parent))||!branch.label||!branch.definition||!branch.include||!branch.exclude||!Array.isArray(branch.members)){result.issues.push('星座定义无效或ID重复：'+String(branch?.id));continue;}seen.add(branch.id);
+  if(!branch||!m||seen.has(branch.id)||branch.parent!==m[1]||(allowedParents&&!allowedParents.has(branch.parent))||!branch.label||!branch.definition||!branch.include||!branch.exclude||!Array.isArray(branch.members)){result.issues.push(locale.text("Invalid constellation or duplicate ID: ","星座定义无效或ID重复：")+String(branch?.id));continue;}seen.add(branch.id);
   const members=[],coverage=[],rejected=[];
   for(const entry of branch.members){if(!entry||typeof entry!=='object'){rejected.push('(invalid)');continue;}const n=byId.get(entry.id),c=n?.classification;
    if(!n||c?.stale||entry.evidence_verified!==true||!entry.evidence?.quote||!entry.evidence?.source||!entry.source_sha256||entry.source_sha256!==c?.source_sha256||n.state?.rejected?.constellations?.includes(branch.id)){rejected.push(entry.id);continue;}
@@ -485,11 +490,11 @@ function constellationScene(scene,catalog,taxonomy=null){
   const ids=[...new Set(members)].sort(),covered=[...new Set(coverage)].sort(),edges=[];
   edges.push(...nearestTree(ids,byId).map(e=>({...e,kind:'constellation',branch:branch.id})));
 
-  result.groups.push({...branch,members:ids,coverage:covered,edges,rejected});if(rejected.length)result.issues.push(branch.label+'：'+rejected.length+'条依据失效或归属不匹配');
+  result.groups.push({...branch,members:ids,coverage:covered,edges,rejected});if(rejected.length)result.issues.push(branch.label+'：'+rejected.length+locale.text("records need new evidence or a membership check","条依据失效或归属不匹配"));
  }
  return result;
 }
-function classificationReason(n){if(n.classification?.stale)return '笔记、全文或分类依据已变化，旧判定已停用，需复核';if(disposition(n)==='common')return '基础与共性：已整理，未归入单一星团';return n.classification?.reviewed?.unknowns?.join('；')||n.classification?.reviewed?.primary_reason||'新增笔记尚未完成分类核验';}
+function classificationReason(n){if(n.classification?.stale)return locale.text("Note, full text or evidence changed. Review the previous decision.","笔记、全文或分类依据已变化，旧判定已停用，需复核");if(disposition(n)==='common')return locale.text("Shared across fields, with no single cluster assigned.","基础与共性：已整理，未归入单一星团");return n.classification?.reviewed?.unknowns?.join('；')||n.classification?.reviewed?.primary_reason||locale.text("Classification pending review","新增笔记尚未完成分类核验");}
 function brightness(n,min,max){const y=Number(n.year);return y>1500&&y<2200&&min!==null?.48+.52*((y-min)/Math.max(1,max-min)):.6;}
 // An age metaphor, independent of the library's oldest/newest paper or partition.
 function stellarColor(n,currentYear=new Date().getUTCFullYear()){
@@ -501,5 +506,5 @@ function stellarColor(n,currentYear=new Date().getUTCFullYear()){
 function yearTargets(scene,selectedYears){const targets=new Map(),years=[...selectedYears].map(Number).filter(y=>scene.years.includes(y)).sort((a,b)=>a-b);for(const y of years){const index=scene.years.indexOf(y),r=150+index/Math.max(1,scene.years.length-1)*440;const members=scene.nodes.filter(n=>Number(n.year)===y).sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x)||a.id.localeCompare(b.id));members.forEach((n,i)=>{const a=i/Math.max(1,members.length)*Math.PI*2+hash('year'+y)*Math.PI*2;targets.set(n.id,{x:Math.cos(a)*r,y:Math.sin(a)*r,radius:r,year:y});});}return targets;}
 // Keep every viewport corner inside the finite world, including while zooming.
 function constrainCamera(camera,width,height,bounds={left:-1400,right:1400,top:-1150,bottom:1150}){const left=bounds.left+4,right=bounds.right-4,top=bounds.top+4,bottom=bounds.bottom-4,z=Math.max(.03,width/(right-left),height/(bottom-top),Math.min(4,camera.z)),hx=width/(2*z),hy=height/(2*z);return {x:Math.max(hx-right,Math.min(-left-hx,camera.x)),y:Math.max(hy-bottom,Math.min(-top-hy,camera.y)),z};}
-const api={tagEdges,radialAnchors,peripheralArm,stellarProfile,stellarLabels,bridgeJunction,constellationScene,classificationReason,slots,registryFor,normalizeTaxonomy,clusterLabels,clusterColors,pairedFacetDefs,pairedItems,pairedValues,defaultDispositions,defaultConfidenceLabels,disposition,displayValue,hash,major,groupKeys,visualKeys,stellarType,insideCommonNebula,COMMON,UNCLASSIFIED,groupColor,nebulaFootprint,nebulaSatellites,facetLabels,filterLabels,buildFacetLabels,buildFilterLabels,tagValues,filterOptions,matchesTags,values,relations,layout,brightness,stellarColor,yearTargets,constrainCamera};if(typeof module!=='undefined')module.exports=api;else scope.NebulibGraph=api;
+const api={tagEdges,radialAnchors,peripheralArm,stellarProfile,stellarLabels,bridgeJunction,constellationScene,classificationReason,slots,registryFor,normalizeTaxonomy,clusterLabels,clusterColors,pairedFacetDefs,pairedItems,pairedValues,defaultDispositions,defaultConfidenceLabels,disposition,displayValue,hash,major,groupKeys,visualKeys,stellarType,insideCommonNebula,COMMON,UNCLASSIFIED,groupColor,nebulaFootprint,nebulaSatellites,facetLabels,get filterLabels(){return buildFilterLabels()},buildFacetLabels,buildFilterLabels,tagValues,filterOptions,matchesTags,values,relations,layout,brightness,stellarColor,yearTargets,constrainCamera};if(typeof module!=='undefined')module.exports=api;else scope.NebulibGraph=api;
 })(typeof window!=='undefined'?window:globalThis);

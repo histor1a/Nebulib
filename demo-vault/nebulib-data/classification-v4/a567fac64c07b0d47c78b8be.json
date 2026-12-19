@@ -4,7 +4,7 @@
   "id": "a567fac64c07b0d47c78b8be",
   "identity_key": "DEMO0001",
   "zotero_key": "DEMO0001",
-  "source_sha256": "2d5e7e032fc7023a5e85d01105cf70663666963bf09f181477c59f4c1e8c232c",
+  "source_sha256": "36e4cf055cd00377b20f486bbeafc1d9e16061cc52b19dfd073116096c07c22b",
   "disposition": "assigned",
   "clusters": [
     "THEORY"
@@ -29,12 +29,12 @@
   "facets": {
     "paper_type": [
       {
-        "value": "原始研究"
+        "value": "Original research"
       }
     ],
     "research_method": [
       {
-        "value": "理论分析"
+        "value": "Theoretical analysis"
       }
     ]
   }

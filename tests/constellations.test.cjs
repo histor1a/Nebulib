@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test=require('node:test'),assert=require('node:assert/strict');
 const g=require('../plugin/nebulib-graph');
 const paper=(id,extra={})=>({id,year:2020,classification:{schema_version:4,clusters:['A'],disposition:'assigned',source_sha256:'hash',reviewed:{}},state:{},...extra});

@@ -91,6 +91,11 @@ class Ingestion(unittest.TestCase):
             flags += ["--metadata", self.meta]
         return self.execute("ingest", *flags, "--apply", **kwargs)
 
+    def test_chinese_headings(self):
+        p = self.extract()
+        self.execute("analyze", "--language", "zh", "--input", self.analysis(p), "--apply")
+        self.assertIn("## 研究结论", (self.vault / p["note_path"]).read_text("utf8"))
+
     def analysis(self, data, claim=None, **kwargs):
         spec = example("analysis")
         if claim:
@@ -134,7 +139,7 @@ class Ingestion(unittest.TestCase):
         self.assertEqual(done["classification"]["next"], "wizard")
         self.assertEqual(self.execute("analyze", "--input", analysis, "--apply")["changes"], [])
         note = self.vault / p["note_path"]
-        self.assertIn("## 研究结论", note.read_text("utf8"))
+        self.assertIn("## Findings", note.read_text("utf8"))
         self.assertNotIn(str(self.root), note.read_text("utf8"))
         self.assertEqual(self.execute("queue")["missing"], 1)
         plan = self.plan()

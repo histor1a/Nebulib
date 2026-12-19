@@ -4,7 +4,7 @@
   "id": "1c5bb7074ede8cea6761a3e6",
   "identity_key": "DEMO0003",
   "zotero_key": "DEMO0003",
-  "source_sha256": "845b1959c1330ce885e1310e2436b7479b88cdcb0b403febdf9f655b10672c01",
+  "source_sha256": "d9274d81b5d334f579df1fa58e3bbb705c9ebacaa37dd853e26b749b11bd607a",
   "disposition": "assigned",
   "clusters": [
     "METHOD"
@@ -29,12 +29,12 @@
   "facets": {
     "paper_type": [
       {
-        "value": "方法论文"
+        "value": "Methods paper"
       }
     ],
     "research_method": [
       {
-        "value": "数值模拟"
+        "value": "Numerical simulation"
       }
     ]
   }

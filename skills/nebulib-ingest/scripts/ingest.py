@@ -301,7 +301,7 @@ def literal(text):
     return f"{ticks} {text} {ticks}"
 
 
-def analyze(v, p, spec, revise=False):
+def analyze(v, p, spec, revise=False, language="en"):
     v.unambiguous(p)
     require(spec.get("id") == p.id, "Analysis paper ID mismatch")
     full = v.text(p)
@@ -317,17 +317,21 @@ def analyze(v, p, spec, revise=False):
     require(isinstance(claims, list) and claims, "At least one evidence-backed finding is required")
     fields = ("summary", "question", "method", "method_limits", "data", "data_limits", "assessment")
     values = {k: one_line(spec.get(k), k) for k in fields}
-    parts = [BEGIN, "## 一句话摘要", values["summary"], "## 研究对象与问题", values["question"],
-             "## 研究方法", values["method"], "方法局限 · " + values["method_limits"],
-             "## 数据来源", values["data"], "数据局限 · " + values["data_limits"], "## 研究结论"]
+    def label(en, zh):
+        return zh if language == "zh" else en
+
+    parts = [BEGIN, label("## Summary", "## 一句话摘要"), values["summary"], label("## Research question", "## 研究对象与问题"), values["question"],
+             label("## Methods", "## 研究方法"), values["method"], label("Method limitations · ", "方法局限 · ") + values["method_limits"],
+             label("## Data sources", "## 数据来源"), values["data"], label("Data limitations · ", "数据局限 · ") + values["data_limits"], label("## Findings", "## 研究结论")]
     checks = []
     for i, claim in enumerate(claims, 1):
         require(isinstance(claim, dict), "Each finding needs a claim and quote")
         check = check_text(v, p, claim)
         checks.append(check)
+        location = label(f"Full text, line {check['line']}", f"全文第 {check['line']} 行")
         parts += [f"**{i}.** " + one_line(claim.get("claim"), "claim"),
-                  f"> {literal(one_line(check['quote'], 'quote'))}\n>\n> 全文第 {check['line']} 行"]
-    parts.extend(["## 我的判断", values["assessment"], END])
+                  f"> {literal(one_line(check['quote'], 'quote'))}\n>\n> {location}"]
+    parts.extend([label("## Assessment", "## 我的判断"), values["assessment"], END])
     block = "\n\n".join(parts)
     body = p.raw.decode("utf-8")
     if old or BEGIN in body or END in body:

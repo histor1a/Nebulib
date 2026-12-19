@@ -11,7 +11,7 @@
       "members": [
         {
           "id": "a567fac64c07b0d47c78b8be",
-          "source_sha256": "2d5e7e032fc7023a5e85d01105cf70663666963bf09f181477c59f4c1e8c232c",
+          "source_sha256": "36e4cf055cd00377b20f486bbeafc1d9e16061cc52b19dfd073116096c07c22b",
           "role": "contribution",
           "evidence_verified": true,
           "evidence": {
@@ -21,7 +21,7 @@
         },
         {
           "id": "571579987a2996169120a9e6",
-          "source_sha256": "f46d46e8005e141bf9504f1ea7c7ffa68cefbe935c126aa5b82be41fa1ce8eb1",
+          "source_sha256": "0eab6f7607b181629dead74832d757fd45928c302205bdee560700747097d202",
           "role": "contribution",
           "evidence_verified": true,
           "evidence": {
@@ -41,7 +41,7 @@
       "members": [
         {
           "id": "52b3649b8b85188470e5e9ea",
-          "source_sha256": "4bd23d7542ba6aa23d843cee24cd72999e70778050afefdab28eeed1c2b313da",
+          "source_sha256": "1f6e5637db5d72afc7dc57cc823cab90ffbffd85d19fd470925617f61faad844",
           "role": "contribution",
           "evidence_verified": true,
           "evidence": {

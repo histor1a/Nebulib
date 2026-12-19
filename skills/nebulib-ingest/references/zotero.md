@@ -1,3 +1,9 @@
+# Personal Zotero setup
+
+Local reads require no web credentials. For optional online verification create a dedicated personal read-only key in [Zotero settings](https://www.zotero.org/settings/keys). Set ZOTERO_USER_ID and ZOTERO_API_KEY privately in the process environment. Never paste secrets into messages, files in the vault or command arguments.
+
+Use the setup and verification commands below. Check duplicates before authorized registration in Zotero desktop. Z denotes the data directory, P the parent key and A the attachment key. Use --web only with permission. Verify metadata and attachment availability separately. A metadata match alone cannot confirm file synchronization.
+
 # 使用自己的 Zotero 账号
 
 首次使用时先说明选项。只用 PDF、示例或本机已存的个人库附件时，无须配置 Web API。需要在线核验题录时，请在[自己的 Zotero 账号](https://www.zotero.org/settings/keys)创建专用 API Key，仅授权读取个人文库。把该页的数字 User ID 和新建的密钥分别配置在本机私有环境变量 `ZOTERO_USER_ID` 和 `ZOTERO_API_KEY` 中，重启相应 Agent 后运行以下命令。

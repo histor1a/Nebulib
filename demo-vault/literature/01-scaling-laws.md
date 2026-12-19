@@ -8,10 +8,10 @@ impact_factor: 6.8
 impact_factor_year: 2024
 jcr_quartile: Q1
 jcr_year: 2024
-cas_zone: 2区
+cas_zone: 2
 cas_year: 2025
 author: "A. Euler; B. Gauss"
-paper_type: "原始研究"
+paper_type: "Original research"
 fulltext_path: fulltext/01-scaling-laws.md
 created: 2026-12-10
 tags:

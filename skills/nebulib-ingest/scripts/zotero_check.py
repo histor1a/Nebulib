@@ -63,9 +63,9 @@ def check(args, dav=None):
             account()
             out["web_config"] = "present_not_verified"
         except ValueError:
-            out["web_config"] = "设置你自己的 ZOTERO_USER_ID 和 ZOTERO_API_KEY。仅本地读取免密。"
+            out["web_config"] = "Set your own ZOTERO_USER_ID and ZOTERO_API_KEY for online checks only."
         if dav:
-            out["sync_setup"] = "请在 Zotero 个人库设置坚果云 WebDAV 和自己的应用密码。见 references/nutstore.md"
+            out["sync_setup"] = "Set up Nutstore WebDAV with your own app password in Zotero. See references/nutstore.md"
         return out
     try:
         pdf, meta = zotero(args.zotero_dir, args.parent, args.attachment)

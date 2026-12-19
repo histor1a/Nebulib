@@ -31,18 +31,23 @@ def package(version, verify=False, *, nutstore=False, output=None):
         for name, path in sorted(sources.items()):
             entry = f"{folder}/{name}"
             body = path.read_bytes()
+            if nutstore and name == "references/nutstore.md":
+                body = body.replace(b"../../../skills/nebulib-ingest/references/zotero.md", b"zotero.md")
             if nutstore and name == "references/operation.md":
                 body = body.replace(b"/nebulib-ingest/", b"/nebulib-ingest-nutstore/")
             if nutstore and name in ("SKILL.md", "agents/openai.yaml"):
                 text = body.decode("utf-8").replace(FOLDER, folder).replace(
-                    "Nebulib 入库与分类向导", "Nebulib 坚果云入库与分类向导")
+                    "Nebulib 入库与分类向导", "Nebulib 坚果云入库与分类向导").replace(
+                    "Nebulib reading and classification", "Nebulib reading and classification with Nutstore")
                 if name == "SKILL.md":
                     marker = "用户明确要求坚果云同步核验时使用同版本坚果云版。"
                     assert text.count(marker) == 1
-                    text = text.replace('description: "', 'description: "用于坚果云 WebDAV 同步的 Zotero 个人文库。')
+                    text = text.replace('description: "', 'description: "For personal Zotero libraries using Nutstore WebDAV. ')
+                    text = text.replace("Use the Nutstore edition only for requested WebDAV checks.",
+                                        "Follow [Nutstore setup](references/nutstore.md) before verifying sync.")
                     text = text.replace(marker, "处理真实个人文库时，先按 [坚果云配置](references/nutstore.md) 引导用户在 Zotero 配置自己的坚果云应用密码。同步后分别核验题录、附件和远端状态，不额外上传。")
                 else:
-                    text = text.replace("在 Obsidian 里精读文献、协商星团和星座规则，并按证据增量归类", "引导 Zotero 个人库使用坚果云同步，核验附件并精读归类")
+                    text = text.replace("Read papers and design evidence-based groups in Obsidian", "Verify Nutstore copies and organize Zotero papers")
                 body = text.encode("utf-8")
             if verify:
                 assert z.read(entry) == body, name

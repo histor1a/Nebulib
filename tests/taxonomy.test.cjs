@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

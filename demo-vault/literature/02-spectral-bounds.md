@@ -4,7 +4,7 @@ doi: 10.1000/nebulib.2020.002
 title: "Spectral Bounds for Sparse Knowledge Graphs"
 year: 2020
 author: "C. Laplace"
-paper_type: "原始研究"
+paper_type: "Original research"
 fulltext_path: fulltext/02-spectral-bounds.md
 created: 2026-12-10
 tags:

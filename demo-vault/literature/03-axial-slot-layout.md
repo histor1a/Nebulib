@@ -4,7 +4,7 @@ doi: 10.1000/nebulib.2022.003
 title: "Deterministic Axial Slot Allocation for Growing Star Maps"
 year: 2022
 author: "D. Hilbert; E. Noether"
-paper_type: "方法论文"
+paper_type: "Methods paper"
 fulltext_path: fulltext/03-axial-slot-layout.md
 created: 2026-12-10
 tags:

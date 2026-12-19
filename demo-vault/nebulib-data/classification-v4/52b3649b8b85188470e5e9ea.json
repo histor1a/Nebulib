@@ -4,7 +4,7 @@
   "id": "52b3649b8b85188470e5e9ea",
   "identity_key": "DEMO0004",
   "zotero_key": "DEMO0004",
-  "source_sha256": "4bd23d7542ba6aa23d843cee24cd72999e70778050afefdab28eeed1c2b313da",
+  "source_sha256": "1f6e5637db5d72afc7dc57cc823cab90ffbffd85d19fd470925617f61faad844",
   "disposition": "assigned",
   "clusters": [
     "METHOD",
@@ -30,12 +30,12 @@
   "facets": {
     "paper_type": [
       {
-        "value": "原始研究"
+        "value": "Original research"
       }
     ],
     "research_method": [
       {
-        "value": "混合方法"
+        "value": "Mixed methods"
       }
     ]
   }

@@ -1,3 +1,9 @@
+# Reading a paper
+
+Run the ingest commands below with a verified local PDF or a stored Zotero attachment. Check metadata against the primary source. Preview before applying. Use `N read --vault V --key ID --start 1 --limit 120` and follow next_start until finished. Check page order, tables, figures and gaps. Stop and report unreadable sections.
+
+Use the current hashes and exact single-line quotes for each finding. Distinguish source claims, method and data limitations, and your own assessment. Preview `N analyze --vault V --input analysis.json` and use `--apply` for authorized notes. Use `--language zh` for Chinese headings. Preserve manual edits. Check reference matches before reporting counts.
+
 # 原件与精读
 
 ## 取得原件

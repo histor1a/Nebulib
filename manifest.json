@@ -1,9 +1,9 @@
 {
   "id": "nebulib",
   "name": "Nebulib",
-  "version": "0.7.38",
+  "version": "0.7.39",
   "minAppVersion": "1.7.2",
-  "description": "基于稳定槽位的通用 Obsidian 文献星图插件，支持自定义分类体系、多归属、标签筛选及精读同步。",
+  "description": "Explore a local map of your literature notes, follow citations and organize papers into clusters and constellations.",
   "author": "historia",
   "isDesktopOnly": true
 }

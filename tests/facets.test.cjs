@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test=require('node:test'),assert=require('node:assert/strict');
 const {layout,values,groupKeys}=require('../plugin/nebulib-graph');
 const a='Domain A',b='Domain B';

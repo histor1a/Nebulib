@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
@@ -7,7 +8,7 @@ function fixture(http){
  const files=new Map([['literature/source.md','original source bytes']]);
  const vault={getAbstractFileByPath:path=>files.has(path)?{path}:null,createFolder:async p=>files.set(p,''),create:async(p,s)=>{assert.ok(p.startsWith('nebulib-data/'));assert.ok(!files.has(p));files.set(p,s);},process:async(f,fn)=>{assert.ok(f.path.startsWith('nebulib-data/')||f.path.startsWith('literature/'));files.set(f.path,fn(files.get(f.path)));},append:async(f,s)=>files.set(f.path,files.get(f.path)+s)};
  const module={exports:{}};
- vm.runInNewContext(fs.readFileSync(require.resolve('../plugin/main.js'),'utf8'),{module,Buffer,require:name=>name==='obsidian'?{Plugin:class{},ItemView:class{},parseYaml:JSON.parse,stringifyYaml:v=>JSON.stringify(v)+'\n'}:name==='./nebulib-ui'?{}:name==='./nebulib-graph'?graph:name==='http'&&http?http:require(name)});
+ vm.runInNewContext(fs.readFileSync(require.resolve('../plugin/main.js'),'utf8'),{module,Buffer,require:name=>name==='obsidian'?{Plugin:class{},ItemView:class{},parseYaml:JSON.parse,stringifyYaml:v=>JSON.stringify(v)+'\n'}:name==='./nebulib-i18n'?require('../plugin/nebulib-i18n'):name==='./nebulib-ui'?{}:name==='./nebulib-graph'?graph:name==='http'&&http?http:require(name)});
  const p=new module.exports();p.settings={roots:['literature'],fulltextDir:'fulltext',reportsDir:'reports',nebulibDir:'nebulib-data',mappedManualTags:[]};vault.read=async f=>files.get(f.path);p.app={vault};p.queue=Promise.resolve();
  const a='a'.repeat(24),b='b'.repeat(24);p.library=async()=>({notes:[{id:a,path:'literature/source.md'},{id:b,path:'literature/other.md'}]});
  return {p,files,a,b};

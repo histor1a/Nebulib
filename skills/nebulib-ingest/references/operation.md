@@ -1,3 +1,9 @@
+# Running and recovering the workflow
+
+Use an isolated Python 3.10+ environment and install `python -m pip install -r requirements.txt` with permission. In these examples N means `python -B -X utf8 scripts/nebulib_cli.py` from the skill folder. V is an existing vault. Quote paths containing spaces. Start with `N survey --vault V` and select records by ID with `--key`.
+
+Preview writes first. Inspect changes, warnings and duplicates before using `--apply` within the authorized scope. Only use `--all` for an explicitly requested full library. Preserve backup mappings in receipts. After interruption inspect ingest.lock, current files and ingest-history before restoring individual files. Keep later manual edits. Check status and warnings even after exit code zero.
+
 # 运行与恢复
 
 命令示例中的 `N` 代表 `python -B -X utf8 /path/to/nebulib-ingest/scripts/nebulib_cli.py`。替换为实际路径并为含空格的路径加引号。`V` 是已存在的 Obsidian 库根目录。用 Agent 运行时由 Agent 处理这些步骤。

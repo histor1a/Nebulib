@@ -4,7 +4,7 @@
   "id": "87053b78ca6a0a1ec951e111",
   "identity_key": "DEMO0008",
   "zotero_key": "DEMO0008",
-  "source_sha256": "be1f5b3fa4e865dbafd68ffcc2720ef42b19ed55ab0636256209b3501e86c806",
+  "source_sha256": "0957ed77e4b5dadf6e78824063589ce84e55da83069cebab88566c1a47dbe195",
   "disposition": "assigned",
   "clusters": [
     "SYSTEM",
@@ -30,12 +30,12 @@
   "facets": {
     "paper_type": [
       {
-        "value": "综述"
+        "value": "Review"
       }
     ],
     "research_method": [
       {
-        "value": "综述综合"
+        "value": "Review综合"
       }
     ]
   }

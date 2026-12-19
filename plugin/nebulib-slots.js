@@ -1,14 +1,15 @@
 (function(scope){
-/* Versioned axial slots. Names and paper enumeration never identify a slot. */
 'use strict';
+const locale=typeof module!=='undefined'?require('./nebulib-i18n'):scope.NebulibLocale;
+/* Versioned axial slots. Names and paper enumeration never identify a slot. */
 const PARAMETERS={spacing:540,rotation:-25,affinity:.8,parent:3,extent:.08,balance:.6};
 const ring=(q,r)=>Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));
 function point(slot,p=PARAMETERS){const a=p.rotation*Math.PI/180,x=p.spacing*(slot.q+slot.r/2),y=p.spacing*Math.sqrt(3)/2*slot.r;return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)};}
 function candidates(radius){const out=[];for(let q=-radius;q<=radius;q++)for(let r=-radius;r<=radius;r++)if(ring(q,r)>0&&ring(q,r)<=radius)out.push({q,r});return out.sort((a,b)=>ring(a.q,a.r)-ring(b.q,b.r)||Math.atan2(a.r,a.q)-Math.atan2(b.r,b.q)||a.q-b.q);}
 function validate(registry){
- if(!registry||registry.schema_version!==1||registry.layout_version!=='axial-v1'||!Number.isInteger(registry.revision)||registry.revision<0||!registry.slots||Array.isArray(registry.slots))throw Error('布局注册表版本或结构无效，已停止自动重排');
- if(!registry.parameters||Object.keys(registry.parameters).length!==Object.keys(PARAMETERS).length||!Object.keys(PARAMETERS).every(k=>registry.parameters[k]===PARAMETERS[k]))throw Error('布局参数版本不匹配，需要显式迁移');
- const occupied=new Set();for(const s of Object.values(registry.slots)){if(!Number.isInteger(s.q)||!Number.isInteger(s.r)||!ring(s.q,s.r)||!['active','retired'].includes(s.status))throw Error('布局槽位无效');if(s.anchor!==undefined&&(!Number.isFinite(s.anchor?.x)||!Number.isFinite(s.anchor?.y)||Math.hypot(s.anchor.x,s.anchor.y)<100||Math.hypot(s.anchor.x,s.anchor.y)>1e6))throw Error('星团中心坐标无效');const k=s.q+','+s.r;if(occupied.has(k))throw Error('布局槽位冲突');occupied.add(k);}return registry;
+ if(!registry||registry.schema_version!==1||registry.layout_version!=='axial-v1'||!Number.isInteger(registry.revision)||registry.revision<0||!registry.slots||Array.isArray(registry.slots))throw Error(locale.text("Invalid layout registry. Automatic placement stopped.","布局注册表版本或结构无效，已停止自动重排"));
+ if(!registry.parameters||Object.keys(registry.parameters).length!==Object.keys(PARAMETERS).length||!Object.keys(PARAMETERS).every(k=>registry.parameters[k]===PARAMETERS[k]))throw Error(locale.text("Layout parameters require migration.","布局参数版本不匹配，需要显式迁移"));
+ const occupied=new Set();for(const s of Object.values(registry.slots)){if(!Number.isInteger(s.q)||!Number.isInteger(s.r)||!ring(s.q,s.r)||!['active','retired'].includes(s.status))throw Error(locale.text("Invalid layout slot","布局槽位无效"));if(s.anchor!==undefined&&(!Number.isFinite(s.anchor?.x)||!Number.isFinite(s.anchor?.y)||Math.hypot(s.anchor.x,s.anchor.y)<100||Math.hypot(s.anchor.x,s.anchor.y)>1e6))throw Error(locale.text("Invalid cluster center","星团中心坐标无效"));const k=s.q+','+s.r;if(occupied.has(k))throw Error(locale.text("Layout slot conflict","布局槽位冲突"));occupied.add(k);}return registry;
 }
 function reconcile(ids,previous=null,{affinities={},parents={},inherit={}}={}){
  const base=previous?validate(previous):{schema_version:1,layout_version:'axial-v1',revision:0,parameters:{...PARAMETERS},slots:{}};

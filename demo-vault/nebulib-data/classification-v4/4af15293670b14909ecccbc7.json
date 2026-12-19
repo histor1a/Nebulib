@@ -4,7 +4,7 @@
   "id": "4af15293670b14909ecccbc7",
   "identity_key": "DEMO0006",
   "zotero_key": "DEMO0006",
-  "source_sha256": "03d9ec10eb3e5e2b2bebfaff0d15525958e10b2863f632ec886ca5d27461d173",
+  "source_sha256": "2e6c5a5ac46320343e48daa13fd0fd8f0ecb4f2b19fb16aa13b71c8be4ede239",
   "disposition": "assigned",
   "clusters": [
     "EMPIRICAL",
@@ -30,12 +30,12 @@
   "facets": {
     "paper_type": [
       {
-        "value": "原始研究"
+        "value": "Original research"
       }
     ],
     "research_method": [
       {
-        "value": "实验研究"
+        "value": "Experimental study"
       }
     ]
   }

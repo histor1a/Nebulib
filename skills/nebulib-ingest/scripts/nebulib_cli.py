@@ -45,6 +45,7 @@ def parser():
 
     note = command("analyze", "Validate agent findings, render a reading note and run follow-up stages", True)
     note.add_argument("--input", required=True, help="Analysis JSON")
+    note.add_argument("--language", choices=("en", "zh"), default="en", help="Headings for new analysis blocks")
     note.add_argument("--revise", action="store_true", help="Replace only a previously generated, intact block")
 
     command("survey", "Inspect the current topic, rules, evidence, and paper inventory", select=True)
@@ -81,7 +82,7 @@ def run(args):
         if op == "classify":
             result = assign(v, p, spec, args.replace)
         else:
-            result, p = analyze(v, p, spec, args.revise)
+            result, p = analyze(v, p, spec, args.revise, args.language)
             result["rules_sha256"] = current(v)
             result["fulltext_sha256"] = spec["fulltext_sha256"]
             for stage, task in [("enrichment", lambda: enrich(v, [p])[0]),

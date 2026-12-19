@@ -3,7 +3,9 @@
   "taxonomy_id": "general-academic-v1",
   "research_topic": "My Nebulib",
   "paths": {
-    "notes_roots": ["literature"],
+    "notes_roots": [
+      "literature"
+    ],
     "fulltext_dir": "fulltext",
     "reports_dir": "reports",
     "nebulib_dir": "nebulib-data"
@@ -11,54 +13,85 @@
   "clusters": [
     {
       "code": "THEORY",
-      "label": "理论与机制",
+      "label": "Theory and mechanisms",
       "color": "#65c9ff",
-      "description": "基础理论、机理分析、数学/物理模型与概念框架",
-      "include_criteria": ["提出、推导或实证检验核心机理或理论模型"],
-      "exclude_criteria": ["仅在引言泛泛提及理论背景而无展开分析"]
+      "description": "Theories, mechanisms, mathematical models and conceptual frameworks",
+      "include_criteria": [
+        "Proposes, derives or tests a mechanism or theoretical model."
+      ],
+      "exclude_criteria": [
+        "Mentions theory only in passing."
+      ],
+      "localized_label": {
+        "en": "Theory and mechanisms",
+        "zh": "理论与机制"
+      }
     },
     {
       "code": "METHOD",
-      "label": "方法与工具",
+      "label": "Methods and tools",
       "color": "#79d7ad",
-      "description": "实验方案、算法设计、测量技术、基准与工具实现",
-      "include_criteria": ["提出新方法、新协议、新算法或改进测量/评估手段"],
-      "exclude_criteria": ["仅常规调用既有标准流程而不做方法学贡献"]
+      "description": "Protocols, algorithms, measurement, benchmarks and tools",
+      "include_criteria": [
+        "Introduces or improves a method, protocol, algorithm or evaluation technique."
+      ],
+      "exclude_criteria": [
+        "Uses an established method without a methodological contribution."
+      ],
+      "localized_label": {
+        "en": "Methods and tools",
+        "zh": "方法与工具"
+      }
     },
     {
       "code": "EMPIRICAL",
-      "label": "实证与应用",
+      "label": "Empirical studies",
       "color": "#e8a56a",
-      "description": "实证研究、案例验证、临床或工程应用测试",
-      "include_criteria": ["围绕特定对象开展系统性实验观测、应用评估或案例验证"],
-      "exclude_criteria": ["纯理论推演或无具体应用验证的综述"]
+      "description": "Empirical research, case studies and applications",
+      "include_criteria": [
+        "Reports systematic observations, evaluates an application or tests a specific case."
+      ],
+      "exclude_criteria": [
+        "Pure theory or a review without an application study."
+      ],
+      "localized_label": {
+        "en": "Empirical studies",
+        "zh": "实证与应用"
+      }
     },
     {
       "code": "SYSTEM",
-      "label": "系统与综述",
+      "label": "Systems and reviews",
       "color": "#c18bff",
-      "description": "系统集成、平台架构、综合框架与跨领域综述",
-      "include_criteria": ["构建多模块系统/平台或开展结构化文献综合"],
-      "exclude_criteria": ["单一局部实验且未形成系统集成或综合结论"]
+      "description": "Integrated systems, platforms and cross-disciplinary reviews",
+      "include_criteria": [
+        "Builds a multi-component system or synthesizes the literature systematically."
+      ],
+      "exclude_criteria": [
+        "A single experiment without integration or synthesis."
+      ],
+      "localized_label": {
+        "en": "Systems and reviews",
+        "zh": "系统与综述"
+      }
     }
   ],
-  "dispositions": {
-    "assigned": "已归属星团",
-    "common": "基础与共性",
-    "needs_source_check": "待核归属"
-  },
-  "confidence_labels": {
-    "confirmed": "证据已核实",
-    "provisional": "暂定归属",
-    "route_inferred": "依据待补证",
-    "stale": "源笔记已变化"
-  },
   "custom_facets": [
     {
       "key": "research_method",
-      "label": "研究方法",
+      "label": "Research method",
       "kind": "scalar",
-      "values": ["实验研究", "数值模拟", "理论分析", "综述综合", "混合方法"]
+      "values": [
+        "Experimental study",
+        "Numerical simulation",
+        "Theoretical analysis",
+        "Evidence synthesis",
+        "Mixed methods"
+      ],
+      "localized_label": {
+        "en": "Research method",
+        "zh": "研究方法"
+      }
     }
   ],
   "mapped_manual_tags": [],
@@ -67,9 +100,9 @@
     "catalog_path": "constellations/v1.json"
   },
   "review_checklist": [
-    "核对文献题名、DOI 与身份键（zotero_key / doi），避免将同页或相邻条目误归本篇",
-    "给出 primary_reason 与逐字证据（源笔记摘录或全文精确行号+原句）及对应 source_sha256",
-    "证据不足时标为 needs_source_check，不根据目录名或标题关键词猜测星团归属",
-    "人工侧录中的标签、否决与关系由用户主导，Agent 工具不得覆盖人工状态（Nebulib 人工主权）"
+    "Verify the title, DOI and item identity before assigning evidence.",
+    "Provide a primary reason, a literal excerpt or exact full-text line and the matching source hash.",
+    "Use needs_source_check for insufficient evidence. Folder names and titles alone do not establish membership.",
+    "Preserve manual tags, rejections and relationships."
   ]
 }

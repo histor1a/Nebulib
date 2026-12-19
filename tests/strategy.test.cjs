@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test=require('node:test'),assert=require('node:assert/strict');
 const g=require('../plugin/nebulib-graph');
 const tax={

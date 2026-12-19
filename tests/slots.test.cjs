@@ -1,3 +1,4 @@
+require('../plugin/nebulib-i18n').set('zh');
 const test=require('node:test'),assert=require('node:assert/strict');
 const {reconcile,validate,point}=require('../plugin/nebulib-slots');
 const graph=require('../plugin/nebulib-graph');

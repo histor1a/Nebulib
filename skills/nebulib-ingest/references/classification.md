@@ -1,3 +1,9 @@
+# Classifying papers
+
+Preview `N auto --vault V --key ID` against approved rules. Review the remaining papers individually. Respect manual overrides. Use current hashes, the [decision example](../assets/decision.json) and exact evidence for each assignment. Choose a cluster alone when no branch fits. Leave shared and pending records without invented memberships.
+
+Preview `N classify --vault V --input decision.json` before applying. Use `--replace` only after reviewing the old decision with explicit permission. Run validate and queue for each affected ID. Report stale evidence and unresolved cases.
+
 # 按已确认规则归类
 
 `N` 代表本技能的 Python 入口。`N survey --vault V --key ID` 读取当前规则和人工约束。用 `N auto --vault V --key ID` 预览已启用的明确匹配规则，再按授权加 `--apply`。检查每条结论能否支持命中项，发现歧义时停止自动采纳并报告。既有正式判断不会被 `auto` 覆盖。规则之外的语义判断由你在这次入库中完成。
