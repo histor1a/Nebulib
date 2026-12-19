@@ -120,7 +120,13 @@ module.exports=class NebulibPlugin extends Plugin{
   await this.saveData(next);
   this.settings=next;
   locale.set(value);
-  for(const v of views){await v.onClose();await v.onOpen();v.leaf?.updateHeader?.();}
+  for(const v of views){
+   await v.onClose();
+   await v.onOpen();
+   v.leaf?.updateHeader?.();
+   const title=v.containerEl?.querySelector('.view-header-title');
+   if(title)title.textContent=v.getDisplayText();
+  }
  }
  async setSkyStyle(value){
   if(typeof value!=='string'||!Object.hasOwn(skies,value))throw Error(locale.text("Unknown sky style","未知星空风格"));

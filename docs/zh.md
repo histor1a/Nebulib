@@ -8,15 +8,15 @@
 
 **桌面版 · 中英文切换 · 本地运行**　星图插件无需 Python、模型密钥或 Zotero。可选的入库向导使用 Python 和你自己的 Agent。
 
-**0.7.39 预览版**　下方 0.7.38 链接是已发布的中文版本。体验双语版请使用相同版本的预览包，或从本分支构建。命令面板和侧边图标提示如未刷新，请重新启用插件。
+命令面板和侧边图标提示如未刷新，请重新启用插件。
 
-**[下载插件](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-0.7.38.zip) · [体验示例库](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-demo-0.7.38.zip) · [入库与分类指南](guide.zh.md) · [版本说明](https://github.com/histor1a/Nebulib/releases/latest)**
+**[下载插件](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-0.7.39.zip) · [体验示例库](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-demo-0.7.39.zip) · [入库与分类指南](guide.zh.md) · [版本说明](https://github.com/histor1a/Nebulib/releases/latest)**
 
 ![在原生 Obsidian 搜索 Scaling Laws，打开精读笔记和全文，再返回星图](demo.gif)
 
 ## 先用示例库体验
 
-1. 下载 [nebulib-demo-0.7.38.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-demo-0.7.38.zip)，完整解压，保留隐藏目录。GitHub 自动生成的 Source code 压缩包只含源码和示例数据。
+1. 下载 [nebulib-demo-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-demo-0.7.39.zip)，完整解压，保留隐藏目录。GitHub 自动生成的 Source code 压缩包只含源码和示例数据。
 2. 在 Obsidian 选择「打开本地仓库」，选中解压后的 **Nebulib Demo**，这一层应直接看到 literature 和 fulltext。
 3. 检查插件来源和代码，确认信任后允许第三方插件。在「设置 → 第三方插件」开启 **Nebulib**。示例包已放入插件文件，默认不替你启用。
 4. 按 Ctrl+P（macOS 用 Cmd+P），搜索 Nebulib，运行「打开 Nebulib 文献星图」。
@@ -29,7 +29,7 @@
 
 ## 安装到自己的库
 
-先备份。下载 [nebulib-0.7.38.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-0.7.38.zip)，将解压后的 main.js、manifest.json、styles.css 直接放到 `<库目录>/.obsidian/plugins/nebulib/`。重启 Obsidian 并按上面第 3、4 步启用。若列表为空，检查有无多套一层目录。自定义配置目录请替换 .obsidian。升级时仅覆盖这三个文件。
+先备份。下载 [nebulib-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-0.7.39.zip)，将解压后的 main.js、manifest.json、styles.css 直接放到 `<库目录>/.obsidian/plugins/nebulib/`。重启 Obsidian 并按上面第 3、4 步启用。若列表为空，检查有无多套一层目录。自定义配置目录请替换 .obsidian。升级时仅覆盖这三个文件。
 
 ## 添加文献
 

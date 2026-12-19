@@ -12,7 +12,7 @@ The desktop plugin runs locally. You can browse notes and add PDFs without Pytho
 
 ## Installation
 
-**0.7.39 preview** · The published 0.7.38 downloads use Chinese. To try this bilingual version, use the matching preview archives or build from this branch.
+**[Try the demo vault](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-demo-0.7.39.zip) · [Download the plugin](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-0.7.39.zip) · [Release notes](https://github.com/histor1a/Nebulib/releases/tag/0.7.39)**
 
 English is the default. Switch in **Settings → Nebulib → Language / 语言**. Save edits first. The map reopens in your selected language. Your notes, classification rules and custom names stay unchanged. Re-enable the plugin if command names or the ribbon tooltip still use the previous language.
 

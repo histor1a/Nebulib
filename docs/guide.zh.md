@@ -41,11 +41,11 @@
 
 ## 安装一次
 
-**两个版本任选一个**。标准版 [nebulib-ingest-0.7.38.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-ingest-0.7.38.zip) 面向本地 PDF 或 Zotero。坚果云版 [nebulib-ingest-nutstore-0.7.38.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-ingest-nutstore-0.7.38.zip) 包含标准功能，另有[个人库 WebDAV 引导和远端比对](../variants/nutstore/references/nutstore.md)。使用后者时，下文目录名和技能名改为 `nebulib-ingest-nutstore`。不要同时启用两版。
+**两个版本任选一个**。标准版 [nebulib-ingest-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-0.7.39.zip) 面向本地 PDF 或 Zotero。坚果云版 [nebulib-ingest-nutstore-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-nutstore-0.7.39.zip) 包含标准功能，另有[个人库 WebDAV 引导和远端比对](../variants/nutstore/references/nutstore.md)。使用后者时，下文目录名和技能名改为 `nebulib-ingest-nutstore`。不要同时启用两版。
 
 **仅在线核验题录时需要自己的 Zotero Web API Key 和数字 User ID**，见[账号设置](../skills/nebulib-ingest/references/zotero.md)。本地模式和示例无需联网。坚果云版另用个人应用密码。密钥只在本机配置，不要发送给 Agent。工具通过 Zotero 桌面端登记，脚本只读核验，无后台上传。
 
-1. 下载 [nebulib-ingest-0.7.38.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.38/nebulib-ingest-0.7.38.zip)，解压得到 `nebulib-ingest` 目录。也可从源码的 `skills/` 中取得同名目录。请检查来源、技能说明和脚本。不要把这个目录装进 Obsidian 的插件文件夹。
+1. 下载 [nebulib-ingest-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-0.7.39.zip)，解压得到 `nebulib-ingest` 目录。也可从源码的 `skills/` 中取得同名目录。请检查来源、技能说明和脚本。不要把这个目录装进 Obsidian 的插件文件夹。
 2. 将整个目录放进 Agent 的技能目录。例如 Codex 可放在 `~/.codex/skills/nebulib-ingest/`。完成后应能直接打开里面的 `SKILL.md`。如已有同名技能，先检查差异并备份。也可直接请支持读取文件、运行 Python 的 Agent 打开该文件执行。
 3. 在 Agent 使用的 Python 3.10+ 环境，从该技能目录运行 `python -m pip install -r requirements.txt`。仅需要 pypdf 和 PyYAML。可以让 Agent 在独立环境完成这一步。新开会话，确认它能找到 `$nebulib-ingest`。
 4. 指定现有 Obsidian 库的根目录，如需先试用，请新建一个空库。可让 Agent 先运行只读命令 `python -B -X utf8 scripts/nebulib_cli.py survey --vault "库目录"` 核对路径。
