@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {sourceCaretOffset}=require('./plugin/nebulib-ui');
+const {sourceCaretOffset}=require('../plugin/nebulib-ui');
 test('click inside formatted text maps to the exact Markdown character',()=>{
  const source='## 方法\n\n采用 **示例方法** 后检测。';
  assert.equal(sourceCaretOffset(source,'示例方法',2,'方法采用 ',' 后检测。'),source.indexOf('示例方法')+2);
@@ -13,7 +13,7 @@ test('rendered whitespace maps through CRLF without moving the caret',()=>{
  const source='## 标题\r\n\r\nfirst\r\nsecond word';
  assert.equal(sourceCaretOffset(source,'first second word',9,'标题',''),source.indexOf('second')+3);
 });
-const {constellationDirectory}=require('./plugin/nebulib-ui');
+const {constellationDirectory}=require('../plugin/nebulib-ui');
 test('branch directory preserves unmapped papers and multi-branch membership without guessing',()=>{
  const scene={nodes:[{id:'a',visualMemberships:['S']},{id:'b',visualMemberships:['S']},{id:'c',visualMemberships:['F']}]};
  const catalog={groups:[{id:'S.iso',parent:'S',members:['a']},{id:'S.organ',parent:'S',members:['a']},{id:'F.ice',parent:'F',members:['c']}]};
@@ -22,7 +22,7 @@ test('branch directory preserves unmapped papers and multi-branch membership wit
  assert.equal(JSON.stringify([scene,catalog]),before);
  assert.deepEqual(constellationDirectory(scene,catalog,'V'),[]);
 });
-const {stellarEmphasis}=require('./plugin/nebulib-ui');
+const {stellarEmphasis}=require('../plugin/nebulib-ui');
 test('pillar toggle removes passive cross-domain emphasis while retaining genuine membership and active selection',()=>{
  const n={id:'pillar',pillar:true,visualMemberships:['S'],memberships:['S'],bridgeGroups:['N','S','F','V'],classification:{schema_version:3,facets:{paper_type:[{value:'原始研究'}]}}},before=JSON.stringify(n);
  const on=stellarEmphasis(n,{group:'N',lum:.85}),off=stellarEmphasis(n,{pillarGlow:false,group:'N',lum:.85});
@@ -33,7 +33,7 @@ test('pillar toggle removes passive cross-domain emphasis while retaining genuin
 });
 
 test('the nucleus uses the configured galaxy name as plain text, with a taxonomy or product fallback',()=>{
- const {galaxyName}=require('./plugin/nebulib-ui');
+ const {galaxyName}=require('../plugin/nebulib-ui');
  const taxonomy={research_topic:'Astronomy'};
  assert.equal(galaxyName({research_topic:'  Stars & "Dust" <1>  ',taxonomy}),'Stars & "Dust" <1>');
  assert.equal(galaxyName({research_topic:'  ',taxonomy}),'Astronomy');
@@ -42,7 +42,7 @@ test('the nucleus uses the configured galaxy name as plain text, with a taxonomy
 });
 
 test('recent crosses track ten distinct admissions regardless of year or brightness',()=>{
- const {recentIds}=require('./plugin/nebulib-ui');
+ const {recentIds}=require('../plugin/nebulib-ui');
  const notes=Array.from({length:12},(_,i)=>({id:String(i),addedAt:i+1,year:2026-i}));
  notes.push({id:'unknown',year:2099},{id:'0',addedAt:500});
  assert.deepEqual([...recentIds(notes)],['11','10','9','8','7','6','5','4','3','2']);
@@ -50,7 +50,7 @@ test('recent crosses track ten distinct admissions regardless of year or brightn
 });
 
 test('classification evidence shows each verified excerpt once and escapes embedded markup',()=>{
- const {classificationEvidence}=require('./plugin/nebulib-ui');
+ const {classificationEvidence}=require('../plugin/nebulib-ui');
  const quote='A <study> & its data';
  const c={reviewed:{fulltext_checks:[{line:19,quote}],literal_excerpt_support:[quote,'Other evidence']},
           facets:{paper_type:[{value:'Test',evidence:quote}]}};

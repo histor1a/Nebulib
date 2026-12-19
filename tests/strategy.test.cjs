@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const g=require('./plugin/nebulib-graph');
+const g=require('../plugin/nebulib-graph');
 const tax={
  schema_version:1,
  clusters:[
@@ -293,7 +293,7 @@ test('small clouds grow gradually with membership, independently of the cluster 
  }
 });
 test('moving arcs thin out for small collections and low zoom',()=>{
- const sky=require('./plugin/nebulib-sky').makeSky({});
+ const sky=require('../plugin/nebulib-sky').makeSky({});
  function arcs(n,w){
   let trails=0;
   const ctx=new Proxy({stroke(){assert.ok(this.globalAlpha>=0&&this.globalAlpha<=1);trails++;}},

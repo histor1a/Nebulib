@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r skills/nebulib-ingest/requirements.txt
-      - run: python -B -X utf8 -m unittest test_ingest test_skill_packages
-      - run: python build_plugin.py
-      - run: python verify_release.py
+      - run: python -B -X utf8 -m unittest discover -s tests
+      - run: python tools/build_plugin.py
+      - run: python tools/verify_release.py
       - run: node --check release/nebulib/main.js
-      - run: node --test test_camera.cjs test_constellations.cjs test_draft.cjs test_facets.cjs test_fullscreen.cjs test_graph.cjs test_plugin.cjs test_reader.cjs test_slots.cjs test_strategy.cjs test_taxonomy.cjs
+      - run: node --test

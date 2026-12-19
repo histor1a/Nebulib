@@ -2,12 +2,12 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-const graph=require('./plugin/nebulib-graph');
+const graph=require('../plugin/nebulib-graph');
 function fixture(http){
  const files=new Map([['literature/source.md','original source bytes']]);
  const vault={getAbstractFileByPath:path=>files.has(path)?{path}:null,createFolder:async p=>files.set(p,''),create:async(p,s)=>{assert.ok(p.startsWith('nebulib-data/'));assert.ok(!files.has(p));files.set(p,s);},process:async(f,fn)=>{assert.ok(f.path.startsWith('nebulib-data/')||f.path.startsWith('literature/'));files.set(f.path,fn(files.get(f.path)));},append:async(f,s)=>files.set(f.path,files.get(f.path)+s)};
  const module={exports:{}};
- vm.runInNewContext(fs.readFileSync('plugin/main.js','utf8'),{module,Buffer,require:name=>name==='obsidian'?{Plugin:class{},ItemView:class{},parseYaml:JSON.parse,stringifyYaml:v=>JSON.stringify(v)+'\n'}:name==='./nebulib-ui'?{}:name==='./nebulib-graph'?graph:name==='http'&&http?http:require(name)});
+ vm.runInNewContext(fs.readFileSync(require.resolve('../plugin/main.js'),'utf8'),{module,Buffer,require:name=>name==='obsidian'?{Plugin:class{},ItemView:class{},parseYaml:JSON.parse,stringifyYaml:v=>JSON.stringify(v)+'\n'}:name==='./nebulib-ui'?{}:name==='./nebulib-graph'?graph:name==='http'&&http?http:require(name)});
  const p=new module.exports();p.settings={roots:['literature'],fulltextDir:'fulltext',reportsDir:'reports',nebulibDir:'nebulib-data',mappedManualTags:[]};vault.read=async f=>files.get(f.path);p.app={vault};p.queue=Promise.resolve();
  const a='a'.repeat(24),b='b'.repeat(24);p.library=async()=>({notes:[{id:a,path:'literature/source.md'},{id:b,path:'literature/other.md'}]});
  return {p,files,a,b};
@@ -109,7 +109,7 @@ test('native constellation reader verifies current note bytes and ignores a forg
  entry.evidence.quote='source bytes';files.set(path,JSON.stringify(catalog));files.set('literature/source.md',raw+' changed');assert.equal((await p.readConstellations(notes)).branches[0].members[0].evidence_verified,false);
  files.set(path,'broken JSON');assert.equal((await p.readConstellations(notes)).schema_version,0);
 });
-const {stellarProfile}=require('./plugin/nebulib-graph');
+const {stellarProfile}=require('../plugin/nebulib-graph');
 test('native publication format edits survive sidecar writes without replacing content type or source',async()=>{
  const {p,files,a}=fixture();const state=await p.mutate({id:a,revision:0,action:'tag',field:'publication_format',value:'Letter'});
  const n={id:a,state,classification:{schema_version:4,facets:{paper_type:[{value:'综述'}]}}};
@@ -128,7 +128,7 @@ test('journal metadata stays local and uses independent dates, not the publicati
  const {p}=fixture();
  p.app.vault.getMarkdownFiles=()=>[{path:'literature/source.md',basename:'source',parent:{name:'collection'}}];
  p.app.metadataCache={getFileCache:()=>({frontmatter:{author:'A',year:2018,journal:'A & <B>',impact_factor:0,jcr_quartile:'q1',jcr_year:2024,cas_zone:2,cas_year:2025}})};
- const {journalInfo}=require('./plugin/nebulib-ui');
+ const {journalInfo}=require('../plugin/nebulib-ui');
  const {notes}=await Object.getPrototypeOf(p).library.call(p);
  const html=journalInfo(notes[0].journal);
  assert.match(html,/A &amp; &lt;B&gt;/);
@@ -163,7 +163,7 @@ test('local journal cache matches unique titles, honors explicit values and neve
 });
 
 test('one full-text button opens Zotero PDF first, then local PDF or Markdown',()=>{
- const {readerLinks}=require('./plugin/nebulib-ui');
+ const {readerLinks}=require('../plugin/nebulib-ui');
  const {p}=fixture(),n={zotero_key:'ABCD1234',pdf_key:'EFGH1234',fulltext_path:'fulltext/a.md',fulltext_available:true,doi:'https://doi.org/10.1234/p(1)#x'};
  const html=readerLinks(n,'note');
  assert.match(html,/Zotero 条目.*data-act="pdf".*>全文<.*DOI/);

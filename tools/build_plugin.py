@@ -4,7 +4,7 @@ import shutil
 import json
 import zipfile
 from skill_package import package
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 src = root / 'plugin'
 out = root / 'release' / 'nebulib'
 out.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {layout,values,groupKeys}=require('./plugin/nebulib-graph');
+const {layout,values,groupKeys}=require('../plugin/nebulib-graph');
 const a='Domain A',b='Domain B';
 const n=(id,topics,extra={})=>({id,title:id,collection:'00 Overview & Reviews',year:2024,classification:{schema_version:2,facets:{themes:topics.map(value=>({value})),uses:[{value:'review-citation'}]}},...extra});
 test('a multi-theme paper remains one node in every theme and does not invent citations',()=>{
@@ -33,7 +33,7 @@ test('dense multi-theme intersections retain readable spacing and deterministic 
 });
 
 test('label filters keep facet semantics, combine selections and never modify positions',()=>{
- const {matchesTags,filterOptions}=require('./plugin/nebulib-graph'),one=n('one',[a,b],{source_tags:['recommended'],state:{human:{paper_type:['综述'],teams:['Team Alpha']}}}),two=n('two',[b],{state:{human:{paper_type:['原始研究'],teams:['Team Beta']}}}),notes=[one,two],scene=layout(notes),before=scene.nodes.map(p=>[p.id,p.x,p.y]);
+ const {matchesTags,filterOptions}=require('../plugin/nebulib-graph'),one=n('one',[a,b],{source_tags:['recommended'],state:{human:{paper_type:['综述'],teams:['Team Alpha']}}}),two=n('two',[b],{state:{human:{paper_type:['原始研究'],teams:['Team Beta']}}}),notes=[one,two],scene=layout(notes),before=scene.nodes.map(p=>[p.id,p.x,p.y]);
  assert.equal(matchesTags(one,[{field:'paper_type',value:'综述'},{field:'teams',value:'Team Alpha'}]),true);
  assert.equal(matchesTags(two,[{field:'paper_type',value:'综述'},{field:'teams',value:'Team Alpha'}]),false);
  assert.equal(matchesTags(two,[{field:'paper_type',value:'综述'},{field:'paper_type',value:'原始研究'}]),true);
@@ -57,7 +57,7 @@ test('nebula footprints track display members while retaining all classification
 test('a dual-theme star sits in the intersection and contributes to both nebulae',()=>{
  const scene=layout([n('shared',[a,b]),n('only-a',[a]),n('only-b',[b])]),star=scene.nodes.find(p=>p.id==='shared'),[ga,gb]=scene.centers;
  const midpoint={x:(ga.x+gb.x)/2,y:(ga.y+gb.y)/2},gap=Math.hypot(ga.x-gb.x,ga.y-gb.y);
- assert.deepEqual(star.home,require('./plugin/nebulib-graph').bridgeJunction([ga,gb]));
+ assert.deepEqual(star.home,require('../plugin/nebulib-graph').bridgeJunction([ga,gb]));
  assert.ok(Math.hypot(star.x-midpoint.x,star.y-midpoint.y)<gap*.3);
  assert.deepEqual(scene.centers.map(g=>g.nebula.count),[2,2]);
  assert.equal(scene.edges.length,0);
@@ -81,7 +81,7 @@ test('semantic neighbourhoods keep a range of gaps rather than a preferred unifo
 });
 
 test('manual tags reclassify only configured mapped tags and respect human removal',()=>{
- const {tagValues,filterOptions,matchesTags}=require('./plugin/nebulib-graph');
+ const {tagValues,filterOptions,matchesTags}=require('../plugin/nebulib-graph');
  const mapped='priority-read', custom='deep-dive', tax={schema_version:1,clusters:[],mapped_manual_tags:[mapped]};
  const note={source_tags:[mapped,'literature-note'],state:{human:{manual_tags:[mapped,custom]},auto:{manual_tags:[{value:'auto-suggestion'}]}}};
  assert.deepEqual(tagValues(note,'manual_tags',tax),[mapped,custom]);
@@ -94,7 +94,7 @@ test('manual tags reclassify only configured mapped tags and respect human remov
 });
 
 test('tag overlay connects each selected label without crossing into other labels',()=>{
- const {tagEdges}=require('./plugin/nebulib-graph');
+ const {tagEdges}=require('../plugin/nebulib-graph');
  const make=(id,x,source_tags)=>({id,x,y:0,source_tags});
  const notes=[make('a',0,['blue']),make('b',1,['blue']),make('c',5,['blue']),make('d',6,['amber']),make('e',7,['amber']),make('f',8,['other'])];
  const filters=[{field:'tags',value:'blue'},{field:'tags',value:'amber'}];

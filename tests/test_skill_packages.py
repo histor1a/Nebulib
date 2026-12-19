@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from skill_package import BASE, package
+from tools.skill_package import BASE, package
 
 sys.path[:0] = [str(BASE / "skills/nebulib-ingest/scripts"), str(BASE / "variants/nutstore/scripts")]
 import zotero_check as z

@@ -2,7 +2,7 @@
 from pathlib import Path
 import zipfile
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 FOLDER = "nebulib-ingest"
 FILES = (
     "assets/samples/01-rhythm.pdf", "assets/samples/02-timbre.pdf", "assets/samples/03-violin.pdf",

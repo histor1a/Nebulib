@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {createDraftSession}=require('./plugin/nebulib-draft');
+const {createDraftSession}=require('../plugin/nebulib-draft');
 const clock=()=>({setTimeout:()=>1,clearTimeout(){}});
 
 test('autosave serializes typing during a write against the returned revision',async()=>{

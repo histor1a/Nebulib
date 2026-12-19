@@ -13,7 +13,7 @@ from unittest.mock import patch
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, DecodedStreamObject, NameObject
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/nebulib-ingest"
 sys.path.insert(0, str(SKILL / "scripts"))
 import core

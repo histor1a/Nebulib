@@ -2,10 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const g = require('./plugin/nebulib-graph');
+const g = require('../plugin/nebulib-graph');
 
 const generalPreset = JSON.parse(
-  fs.readFileSync(path.join(__dirname, 'presets', 'general-academic', 'taxonomy.v1.json'), 'utf8')
+  fs.readFileSync(path.join(__dirname, '..', 'presets', 'general-academic', 'taxonomy.v1.json'), 'utf8')
 );
 
 test('general-academic preset drives layout, labels, colours and constellations end-to-end', () => {
@@ -116,15 +116,14 @@ test('anti-hardcoding & zero-atlas gate: public plugin, presets, manifest, READM
     return out;
   };
   const files = [
-    ...walk(path.join(__dirname, 'plugin')),
-    ...walk(path.join(__dirname, 'presets')),
-    ...walk(path.join(__dirname, 'variants')).filter(f=>/\.(md|py)$/.test(f)),
-    ...walk(path.join(__dirname, 'skills')).filter(f=>/\.(md|py|yaml|txt|json)$/.test(f)),
-    path.join(__dirname, 'INGEST_GUIDE.md'),
-    path.join(__dirname, 'PDF_IMPORT.md'),
-    ...walk(path.join(__dirname, '.github', 'workflows')),
-    path.join(__dirname, 'manifest.json'),
-    path.join(__dirname, 'README.md'),
+    ...walk(path.join(__dirname, '..', 'plugin')),
+    ...walk(path.join(__dirname, '..', 'presets')),
+    ...walk(path.join(__dirname, '..', 'variants')).filter(f=>/\.(md|py)$/.test(f)),
+    ...walk(path.join(__dirname, '..', 'skills')).filter(f=>/\.(md|py|yaml|txt|json)$/.test(f)),
+    path.join(__dirname, '..', 'docs', 'guide.md'),
+    ...walk(path.join(__dirname, '..', '.github', 'workflows')),
+    path.join(__dirname, '..', 'manifest.json'),
+    path.join(__dirname, '..', 'README.md'),
   ];
   assert.ok(files.length >= 10);
   for (const file of files) {

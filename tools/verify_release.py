@@ -4,7 +4,7 @@ import zipfile
 from skill_package import package
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root / 'plugin' / 'manifest.json').read_text(encoding='utf-8'))
 root_manifest_path = root / 'manifest.json'
 assert root_manifest_path.is_file(), 'Missing root manifest.json for Obsidian/BRAT distribution'

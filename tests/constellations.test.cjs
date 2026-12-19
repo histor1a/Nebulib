@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const g=require('./plugin/nebulib-graph');
+const g=require('../plugin/nebulib-graph');
 const paper=(id,extra={})=>({id,year:2020,classification:{schema_version:4,clusters:['A'],disposition:'assigned',source_sha256:'hash',reviewed:{}},state:{},...extra});
 const member=id=>({id,source_sha256:'hash',role:'contribution',evidence_verified:true,evidence:{source:'literature/'+id+'.md',quote:'explicit study'}});
 const catalog=ids=>({schema_version:1,branches:[{id:'A.sub1',parent:'A',label:'Branch One',definition:'definition',include:'include',exclude:'exclude',members:ids.map(member)}]});
