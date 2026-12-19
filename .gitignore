@@ -1,0 +1,4 @@
+release/
+.obsidian/
+.trash/
+__pycache__/

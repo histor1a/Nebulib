@@ -1,0 +1,30 @@
+{
+  "paper_id": "52b3649b8b85188470e5e9ea",
+  "zotero_key": "DEMO0004",
+  "note_path": "literature/04-low-discrepancy-starfield.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "F. Halton",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2020.002",
+      "target_id": "571579987a2996169120a9e6",
+      "target_key": "DEMO0002",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2020.002\n- Related work: https://doi.org/10.1000/nebulib.2022.003\n",
+      "source": "fulltext/04-low-discrepancy-starfield.md",
+      "source_sha256": "61032fe3e243de02a27527580e7cdc1515aae294c30af79acfb973b48217e3a2"
+    },
+    {
+      "doi": "10.1000/nebulib.2022.003",
+      "target_id": "1c5bb7074ede8cea6761a3e6",
+      "target_key": "DEMO0003",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2020.002\n- Related work: https://doi.org/10.1000/nebulib.2022.003\n",
+      "source": "fulltext/04-low-discrepancy-starfield.md",
+      "source_sha256": "61032fe3e243de02a27527580e7cdc1515aae294c30af79acfb973b48217e3a2"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

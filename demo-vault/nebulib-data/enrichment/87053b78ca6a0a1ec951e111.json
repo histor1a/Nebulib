@@ -1,0 +1,39 @@
+{
+  "paper_id": "87053b78ca6a0a1ec951e111",
+  "zotero_key": "DEMO0008",
+  "note_path": "literature/08-survey-visual-bib.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "L. Chen; M. Boyack",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2018.001",
+      "target_id": "a567fac64c07b0d47c78b8be",
+      "target_key": "DEMO0001",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n- Related work: https://doi.org/10.1000/nebulib.2024.005\n- Related work: https://doi.org/10.1000/nebulib.2025.007\n",
+      "source": "fulltext/08-survey-visual-bib.md",
+      "source_sha256": "984d883d92d89d867ebdb0e65d4ade168d47d715a40564bd35ab2ea9eabc924c"
+    },
+    {
+      "doi": "10.1000/nebulib.2024.005",
+      "target_id": "34300a74fd287cb252782336",
+      "target_key": "DEMO0005",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n- Related work: https://doi.org/10.1000/nebulib.2024.005\n- Related work: https://doi.org/10.1000/nebulib.2025.007\n",
+      "source": "fulltext/08-survey-visual-bib.md",
+      "source_sha256": "984d883d92d89d867ebdb0e65d4ade168d47d715a40564bd35ab2ea9eabc924c"
+    },
+    {
+      "doi": "10.1000/nebulib.2025.007",
+      "target_id": "0f99ad726ecc7fb8b0a8d9ff",
+      "target_key": "DEMO0007",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n- Related work: https://doi.org/10.1000/nebulib.2024.005\n- Related work: https://doi.org/10.1000/nebulib.2025.007\n",
+      "source": "fulltext/08-survey-visual-bib.md",
+      "source_sha256": "984d883d92d89d867ebdb0e65d4ade168d47d715a40564bd35ab2ea9eabc924c"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "FROM_READ",
+  "note_sha256": "FROM_READ",
+  "fulltext_sha256": "FROM_READ",
+  "summary": "在本次街道配对观测中，树荫下的平均地表温度更低。",
+  "question": "同一街段中，有无遮挡的地表温度相差多少？",
+  "method": "研究者配对比较同一路段的遮阴点与日照点。",
+  "method_limits": "观测研究无法排除路面材质差异。",
+  "data": "12 个路段的午间配对观测。",
+  "data_limits": "仅涵盖一天的午间时段。",
+  "findings": [
+    {
+      "claim": "本样本的平均地表温度降低了 2 °C。",
+      "quote": "Tree shade reduced mean street surface temperature by 2 C."
+    }
+  ],
+  "assessment": "结果只涉及地表温度，不能直接推断人体热舒适度。"
+}

@@ -1,0 +1,30 @@
+{
+  "paper_id": "5d6731d3cdcfba3b31d9818f",
+  "zotero_key": "DEMO0010",
+  "note_path": "literature/10-evidence-gated-ingest.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "O. Turing",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2025.007",
+      "target_id": "0f99ad726ecc7fb8b0a8d9ff",
+      "target_key": "DEMO0007",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2025.007\n- Related work: https://doi.org/10.1000/nebulib.2026.008\n",
+      "source": "fulltext/10-evidence-gated-ingest.md",
+      "source_sha256": "0275435a69f74e793f8054fcfd7303971cad98711c62d5a425fdf80afcb2c0cc"
+    },
+    {
+      "doi": "10.1000/nebulib.2026.008",
+      "target_id": "87053b78ca6a0a1ec951e111",
+      "target_key": "DEMO0008",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2025.007\n- Related work: https://doi.org/10.1000/nebulib.2026.008\n",
+      "source": "fulltext/10-evidence-gated-ingest.md",
+      "source_sha256": "0275435a69f74e793f8054fcfd7303971cad98711c62d5a425fdf80afcb2c0cc"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

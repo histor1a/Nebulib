@@ -1,0 +1,21 @@
+{
+  "paper_id": "4af15293670b14909ecccbc7",
+  "zotero_key": "DEMO0006",
+  "note_path": "literature/06-bench-large-vaults.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "I. Knuth",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2022.003",
+      "target_id": "1c5bb7074ede8cea6761a3e6",
+      "target_key": "DEMO0003",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2022.003\n",
+      "source": "fulltext/06-bench-large-vaults.md",
+      "source_sha256": "0ba04968d2eb909b2a6816e498d186f0cdb2fa03ac54752defb4b478dd815e37"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

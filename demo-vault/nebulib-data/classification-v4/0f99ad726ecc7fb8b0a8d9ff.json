@@ -1,0 +1,41 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "0f99ad726ecc7fb8b0a8d9ff",
+  "identity_key": "DEMO0007",
+  "zotero_key": "DEMO0007",
+  "source_sha256": "9c5fe6c22ef4b7edc7a5dd463a855d8c2f702f2cd10d0ea412470a7a170b936d",
+  "disposition": "assigned",
+  "clusters": [
+    "SYSTEM"
+  ],
+  "reviewed": {
+    "primary_reason": "Compare-and-swap revisions prevent concurrent agent edits from overwriting human tags.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Compare-and-swap revisions prevent concurrent agent edits from overwriting human tags."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/07-federated-sidecars.md",
+        "line": 14,
+        "quote": "Compare-and-swap revisions prevent concurrent agent edits from overwriting human tags.",
+        "source_sha256": "1f99e7448a8036ce07e8657e04da2c427772920c51dc405f8160df69d110fff1"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "混合方法"
+      }
+    ]
+  }
+}

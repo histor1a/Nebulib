@@ -1,0 +1,41 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "1c5bb7074ede8cea6761a3e6",
+  "identity_key": "DEMO0003",
+  "zotero_key": "DEMO0003",
+  "source_sha256": "845b1959c1330ce885e1310e2436b7479b88cdcb0b403febdf9f655b10672c01",
+  "disposition": "assigned",
+  "clusters": [
+    "METHOD"
+  ],
+  "reviewed": {
+    "primary_reason": "Axial slot registries preserve cluster orientation across incremental updates.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Axial slot registries preserve cluster orientation across incremental updates."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/03-axial-slot-layout.md",
+        "line": 14,
+        "quote": "Axial slot registries preserve cluster orientation across incremental updates.",
+        "source_sha256": "e2e9306c848c1655d945f7717d88eab5ace1fb0e37260b7c301d12a14c753c99"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "方法论文"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "数值模拟"
+      }
+    ]
+  }
+}

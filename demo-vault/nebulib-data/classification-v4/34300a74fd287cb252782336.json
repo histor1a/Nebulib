@@ -1,0 +1,41 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "34300a74fd287cb252782336",
+  "identity_key": "DEMO0005",
+  "zotero_key": "DEMO0005",
+  "source_sha256": "df9e61934f3561060ab700a680800977007b4b36af969e2cfe98cc0521fe7f8a",
+  "disposition": "assigned",
+  "clusters": [
+    "EMPIRICAL"
+  ],
+  "reviewed": {
+    "primary_reason": "Participants located cross-domain bridge papers 38 percent faster using spatial star maps.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Participants located cross-domain bridge papers 38 percent faster using spatial star maps."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/05-user-study-navigation.md",
+        "line": 14,
+        "quote": "Participants located cross-domain bridge papers 38 percent faster using spatial star maps.",
+        "source_sha256": "62263c42664f89b17b6f50b0e877402cfd1131dc235e5314e775e9455fbf745d"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "实验研究"
+      }
+    ]
+  }
+}

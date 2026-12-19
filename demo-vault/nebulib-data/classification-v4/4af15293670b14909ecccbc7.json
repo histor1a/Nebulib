@@ -1,0 +1,42 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "4af15293670b14909ecccbc7",
+  "identity_key": "DEMO0006",
+  "zotero_key": "DEMO0006",
+  "source_sha256": "03d9ec10eb3e5e2b2bebfaff0d15525958e10b2863f632ec886ca5d27461d173",
+  "disposition": "assigned",
+  "clusters": [
+    "EMPIRICAL",
+    "METHOD"
+  ],
+  "reviewed": {
+    "primary_reason": "Tiled background caching keeps pan and zoom latency below four milliseconds.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Tiled background caching keeps pan and zoom latency below four milliseconds."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/06-bench-large-vaults.md",
+        "line": 14,
+        "quote": "Tiled background caching keeps pan and zoom latency below four milliseconds.",
+        "source_sha256": "0ba04968d2eb909b2a6816e498d186f0cdb2fa03ac54752defb4b478dd815e37"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "实验研究"
+      }
+    ]
+  }
+}

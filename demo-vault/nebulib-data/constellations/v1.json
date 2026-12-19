@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "branches": [
+    {
+      "id": "THEORY.models",
+      "parent": "THEORY",
+      "label": "Analytical Graph Models",
+      "definition": "Theoretical scaling and spectral models for citation networks.",
+      "include": "Explicit mathematical or structural network models.",
+      "exclude": "Purely empirical user studies or surveys.",
+      "members": [
+        {
+          "id": "a567fac64c07b0d47c78b8be",
+          "source_sha256": "2d5e7e032fc7023a5e85d01105cf70663666963bf09f181477c59f4c1e8c232c",
+          "role": "contribution",
+          "evidence_verified": true,
+          "evidence": {
+            "source": "literature/01-scaling-laws.md",
+            "quote": "Modular networks exhibit sublinear hub growth under preferential attachment."
+          }
+        },
+        {
+          "id": "571579987a2996169120a9e6",
+          "source_sha256": "f46d46e8005e141bf9504f1ea7c7ffa68cefbe935c126aa5b82be41fa1ce8eb1",
+          "role": "contribution",
+          "evidence_verified": true,
+          "evidence": {
+            "source": "literature/02-spectral-bounds.md",
+            "quote": "The second smallest Laplacian eigenvalue bounds inter-cluster mixing time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "METHOD.placement",
+      "parent": "METHOD",
+      "label": "Spatial placement",
+      "definition": "Methods for placing nodes while preserving spatial density.",
+      "include": "Placement procedures with an explicit spatial objective.",
+      "exclude": "Graph theory without a placement method.",
+      "members": [
+        {
+          "id": "52b3649b8b85188470e5e9ea",
+          "source_sha256": "4bd23d7542ba6aa23d843cee24cd72999e70778050afefdab28eeed1c2b313da",
+          "role": "contribution",
+          "evidence_verified": true,
+          "evidence": {
+            "source": "literature/04-low-discrepancy-starfield.md",
+            "quote": "Quasi-random sequences avoid lattice artifacts while preserving local density gradients."
+          }
+        }
+      ]
+    }
+  ]
+}

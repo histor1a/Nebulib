@@ -1,0 +1,28 @@
+{
+  "id": "FROM_SURVEY",
+  "note_sha256": "FROM_SURVEY",
+  "fulltext_sha256": "FROM_SURVEY",
+  "rules_sha256": "FROM_SURVEY",
+  "disposition": "assigned",
+  "reason": "比较了同一路段遮阴与无遮阴地点的地表温度，符合街道遮阴研究。",
+  "assignments": [
+    {
+      "code": "SHADE",
+      "quote": "Tree shade reduced mean street surface temperature by 2 C."
+    }
+  ],
+  "branches": [
+    {
+      "id": "SHADE.streets",
+      "quote": "Tree shade reduced mean street surface temperature by 2 C."
+    }
+  ],
+  "facets": {
+    "study_design": [
+      "实测"
+    ],
+    "paper_type": [
+      "原始研究"
+    ]
+  }
+}

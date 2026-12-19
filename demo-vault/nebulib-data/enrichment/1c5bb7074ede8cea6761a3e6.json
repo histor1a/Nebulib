@@ -1,0 +1,30 @@
+{
+  "paper_id": "1c5bb7074ede8cea6761a3e6",
+  "zotero_key": "DEMO0003",
+  "note_path": "literature/03-axial-slot-layout.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "D. Hilbert; E. Noether",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2018.001",
+      "target_id": "a567fac64c07b0d47c78b8be",
+      "target_key": "DEMO0001",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n- Related work: https://doi.org/10.1000/nebulib.2020.002\n",
+      "source": "fulltext/03-axial-slot-layout.md",
+      "source_sha256": "e2e9306c848c1655d945f7717d88eab5ace1fb0e37260b7c301d12a14c753c99"
+    },
+    {
+      "doi": "10.1000/nebulib.2020.002",
+      "target_id": "571579987a2996169120a9e6",
+      "target_key": "DEMO0002",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n- Related work: https://doi.org/10.1000/nebulib.2020.002\n",
+      "source": "fulltext/03-axial-slot-layout.md",
+      "source_sha256": "e2e9306c848c1655d945f7717d88eab5ace1fb0e37260b7c301d12a14c753c99"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

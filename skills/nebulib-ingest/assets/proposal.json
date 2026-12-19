@@ -1,0 +1,81 @@
+{
+  "base_sha256": "REPLACE_FROM_SURVEY",
+  "taxonomy_id": "urban-comfort-v1",
+  "research_topic": "城市热环境",
+  "clusters": [
+    {
+      "code": "SHADE",
+      "label": "遮阴与降温",
+      "color": "#70c6ac",
+      "description": "城市绿化对街道热环境的作用",
+      "include_criteria": [
+        "实测或模拟遮阴对街面温度的影响"
+      ],
+      "exclude_criteria": [
+        "只在背景中提到绿化",
+        "只提出未来研究设想"
+      ],
+      "match": {
+        "all": [
+          "tree shade",
+          "reduced",
+          "surface temperature"
+        ],
+        "exclude": [
+          "not",
+          "no effect",
+          "hypothesis",
+          "suggested",
+          "simulated"
+        ]
+      }
+    },
+    {
+      "code": "TRAVEL",
+      "label": "出行热暴露",
+      "color": "#f6ae6b",
+      "description": "出行者经历的温度或热暴露",
+      "include_criteria": [
+        "直接量化步行、骑行或候车期间的暴露"
+      ],
+      "exclude_criteria": [
+        "仅有地表温度数据，未研究出行者"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "SHADE.streets",
+      "parent": "SHADE",
+      "label": "街道树荫",
+      "definition": "街道尺度的树荫降温",
+      "include": "实测街道地表温度变化",
+      "exclude": "室内或单体建筑模拟",
+      "match": {
+        "all": [
+          "street",
+          "tree shade"
+        ],
+        "exclude": [
+          "indoor",
+          "model"
+        ]
+      }
+    }
+  ],
+  "custom_facets": [
+    {
+      "key": "study_design",
+      "kind": "scalar",
+      "label": "研究设计",
+      "values": [
+        "实测",
+        "模拟"
+      ]
+    }
+  ],
+  "review_checklist": [
+    "核对温度指标与对照条件",
+    "区分地表温度和人体热暴露"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "531dec2536aef730970b4750",
+  "identity_key": "DEMO0009",
+  "zotero_key": "DEMO0009",
+  "source_sha256": "b2256391cba7effaddd5419875e11e6e1a36cb7af85e5615b47b4a0cd7e90177",
+  "disposition": "common",
+  "clusters": [],
+  "reviewed": {
+    "primary_reason": "Threshold functions govern the emergence of giant connected components in citation graphs.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Threshold functions govern the emergence of giant connected components in citation graphs."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/09-foundational-graph-primer.md",
+        "line": 14,
+        "quote": "Threshold functions govern the emergence of giant connected components in citation graphs.",
+        "source_sha256": "e53c0ac1a16bc3190c68f2636d6f682d618f0472fa07fdd283d85b1a1ccb27b1"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "理论分析"
+      }
+    ]
+  }
+}

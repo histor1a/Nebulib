@@ -1,0 +1,42 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "87053b78ca6a0a1ec951e111",
+  "identity_key": "DEMO0008",
+  "zotero_key": "DEMO0008",
+  "source_sha256": "be1f5b3fa4e865dbafd68ffcc2720ef42b19ed55ab0636256209b3501e86c806",
+  "disposition": "assigned",
+  "clusters": [
+    "SYSTEM",
+    "THEORY"
+  ],
+  "reviewed": {
+    "primary_reason": "Orthogonal visual channels for domain, age, and document type reduce cognitive overload.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Orthogonal visual channels for domain, age, and document type reduce cognitive overload."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/08-survey-visual-bib.md",
+        "line": 14,
+        "quote": "Orthogonal visual channels for domain, age, and document type reduce cognitive overload.",
+        "source_sha256": "984d883d92d89d867ebdb0e65d4ade168d47d715a40564bd35ab2ea9eabc924c"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "综述"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "综述综合"
+      }
+    ]
+  }
+}

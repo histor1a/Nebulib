@@ -1,0 +1,42 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "5d6731d3cdcfba3b31d9818f",
+  "identity_key": "DEMO0010",
+  "zotero_key": "DEMO0010",
+  "source_sha256": "9e1f98dd20abacad2a9f94ad067e52afd26c451f76858fde6f778270c97109d8",
+  "disposition": "assigned",
+  "clusters": [
+    "SYSTEM",
+    "METHOD"
+  ],
+  "reviewed": {
+    "primary_reason": "Requiring verbatim line-level quotes and file hashes eliminates fabricated classifications.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Requiring verbatim line-level quotes and file hashes eliminates fabricated classifications."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/10-evidence-gated-ingest.md",
+        "line": 14,
+        "quote": "Requiring verbatim line-level quotes and file hashes eliminates fabricated classifications.",
+        "source_sha256": "0275435a69f74e793f8054fcfd7303971cad98711c62d5a425fdf80afcb2c0cc"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "混合方法"
+      }
+    ]
+  }
+}

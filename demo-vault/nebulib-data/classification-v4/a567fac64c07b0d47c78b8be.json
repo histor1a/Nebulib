@@ -1,0 +1,41 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "a567fac64c07b0d47c78b8be",
+  "identity_key": "DEMO0001",
+  "zotero_key": "DEMO0001",
+  "source_sha256": "2d5e7e032fc7023a5e85d01105cf70663666963bf09f181477c59f4c1e8c232c",
+  "disposition": "assigned",
+  "clusters": [
+    "THEORY"
+  ],
+  "reviewed": {
+    "primary_reason": "Modular networks exhibit sublinear hub growth under preferential attachment.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Modular networks exhibit sublinear hub growth under preferential attachment."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/01-scaling-laws.md",
+        "line": 14,
+        "quote": "Modular networks exhibit sublinear hub growth under preferential attachment.",
+        "source_sha256": "e129faf23f97b484c4cbd057f108888eb92404eb9e8a6ee556920ec166315647"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "理论分析"
+      }
+    ]
+  }
+}

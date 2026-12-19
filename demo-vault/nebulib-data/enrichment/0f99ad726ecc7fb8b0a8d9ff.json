@@ -1,0 +1,21 @@
+{
+  "paper_id": "0f99ad726ecc7fb8b0a8d9ff",
+  "zotero_key": "DEMO0007",
+  "note_path": "literature/07-federated-sidecars.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "J. Berners; K. Fielding",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2024.005",
+      "target_id": "34300a74fd287cb252782336",
+      "target_key": "DEMO0005",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2024.005\n",
+      "source": "fulltext/07-federated-sidecars.md",
+      "source_sha256": "1f99e7448a8036ce07e8657e04da2c427772920c51dc405f8160df69d110fff1"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

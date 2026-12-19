@@ -1,0 +1,21 @@
+{
+  "paper_id": "571579987a2996169120a9e6",
+  "zotero_key": "DEMO0002",
+  "note_path": "literature/02-spectral-bounds.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "C. Laplace",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2018.001",
+      "target_id": "a567fac64c07b0d47c78b8be",
+      "target_key": "DEMO0001",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2018.001\n",
+      "source": "fulltext/02-spectral-bounds.md",
+      "source_sha256": "0571de3443a88e9f60b8a406d80662f83ac1f8047065530a9b01d44b4e8f3f11"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

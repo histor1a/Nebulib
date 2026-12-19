@@ -1,0 +1,42 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "52b3649b8b85188470e5e9ea",
+  "identity_key": "DEMO0004",
+  "zotero_key": "DEMO0004",
+  "source_sha256": "4bd23d7542ba6aa23d843cee24cd72999e70778050afefdab28eeed1c2b313da",
+  "disposition": "assigned",
+  "clusters": [
+    "METHOD",
+    "THEORY"
+  ],
+  "reviewed": {
+    "primary_reason": "Quasi-random sequences avoid lattice artifacts while preserving local density gradients.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "Quasi-random sequences avoid lattice artifacts while preserving local density gradients."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/04-low-discrepancy-starfield.md",
+        "line": 14,
+        "quote": "Quasi-random sequences avoid lattice artifacts while preserving local density gradients.",
+        "source_sha256": "61032fe3e243de02a27527580e7cdc1515aae294c30af79acfb973b48217e3a2"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "混合方法"
+      }
+    ]
+  }
+}

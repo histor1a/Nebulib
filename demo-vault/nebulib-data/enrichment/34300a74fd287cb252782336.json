@@ -1,0 +1,30 @@
+{
+  "paper_id": "34300a74fd287cb252782336",
+  "zotero_key": "DEMO0005",
+  "note_path": "literature/05-user-study-navigation.md",
+  "authors": [],
+  "author_source": "frontmatter",
+  "author_display": "G. Tufte; H. Shneiderman",
+  "references": [
+    {
+      "doi": "10.1000/nebulib.2022.003",
+      "target_id": "1c5bb7074ede8cea6761a3e6",
+      "target_key": "DEMO0003",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2022.003\n- Related work: https://doi.org/10.1000/nebulib.2023.004\n",
+      "source": "fulltext/05-user-study-navigation.md",
+      "source_sha256": "62263c42664f89b17b6f50b0e877402cfd1131dc235e5314e775e9455fbf745d"
+    },
+    {
+      "doi": "10.1000/nebulib.2023.004",
+      "target_id": "52b3649b8b85188470e5e9ea",
+      "target_key": "DEMO0004",
+      "method": "exact_doi_in_bibliography",
+      "evidence": "\n- Related work: https://doi.org/10.1000/nebulib.2022.003\n- Related work: https://doi.org/10.1000/nebulib.2023.004\n",
+      "source": "fulltext/05-user-study-navigation.md",
+      "source_sha256": "62263c42664f89b17b6f50b0e877402cfd1131dc235e5314e775e9455fbf745d"
+    }
+  ],
+  "status": "bibliography_scanned",
+  "generated": "2026-12-13T13:28:35Z"
+}

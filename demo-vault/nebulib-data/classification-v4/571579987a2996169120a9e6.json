@@ -1,0 +1,41 @@
+{
+  "schema_version": 4,
+  "taxonomy_id": "general-academic-v1",
+  "id": "571579987a2996169120a9e6",
+  "identity_key": "DEMO0002",
+  "zotero_key": "DEMO0002",
+  "source_sha256": "f46d46e8005e141bf9504f1ea7c7ffa68cefbe935c126aa5b82be41fa1ce8eb1",
+  "disposition": "assigned",
+  "clusters": [
+    "THEORY"
+  ],
+  "reviewed": {
+    "primary_reason": "The second smallest Laplacian eigenvalue bounds inter-cluster mixing time.",
+    "confidence": "confirmed",
+    "unknowns": [],
+    "literal_excerpt_support": [
+      "The second smallest Laplacian eigenvalue bounds inter-cluster mixing time."
+    ],
+    "fulltext_checks": [
+      {
+        "path": "fulltext/02-spectral-bounds.md",
+        "line": 14,
+        "quote": "The second smallest Laplacian eigenvalue bounds inter-cluster mixing time.",
+        "source_sha256": "0571de3443a88e9f60b8a406d80662f83ac1f8047065530a9b01d44b4e8f3f11"
+      }
+    ],
+    "paired_facets": {}
+  },
+  "facets": {
+    "paper_type": [
+      {
+        "value": "原始研究"
+      }
+    ],
+    "research_method": [
+      {
+        "value": "理论分析"
+      }
+    ]
+  }
+}
