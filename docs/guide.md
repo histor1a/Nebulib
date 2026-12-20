@@ -6,7 +6,7 @@ English · [Simplified Chinese](guide.zh.md) · [Installation](../README.md#inst
 
 Place a PDF in the vault. Right-click it in the file explorer and choose **Add to Nebulib**. The plugin creates a note in your first literature folder with the file name as a provisional title. It keeps the PDF in place and checks its content hash and path to avoid duplicates. Check other editions and pre-existing Zotero records separately. Keep `pdf_sha256` and `ingested_at` intact.
 
-A new record starts unassigned. Open the paper, select **Clusters** in the tag form and choose an existing cluster. If no taxonomy exists, start with the [general academic preset](../presets/general-academic/taxonomy.v1.json). Review the definitions before placing a copy in `nebulib-data/taxonomy.v1.json`. Preserve any existing taxonomy. A constellation groups related papers within a cluster. Its outlines describe membership, not citations.
+A new record starts unassigned. Open the paper, select **Clusters** in the tag form and choose an existing cluster. If no taxonomy exists, start with the [general academic preset](../examples/presets/general-academic/taxonomy.v1.json). Review the definitions before placing a copy in `nebulib-data/taxonomy.v1.json`. Preserve any existing taxonomy. A constellation groups related papers within a cluster. Its outlines describe membership, not citations.
 
 ## Use existing notes
 
@@ -32,7 +32,7 @@ Back up notes, PDFs, `fulltext/`, `reports/` and `nebulib-data/` together. The d
 The optional skills let a compatible agent read a paper and propose classifications. Use one variant per workflow. Download the matching ZIP from [Releases](https://github.com/histor1a/Nebulib/releases) and extract it into your agent's skills directory. Keep `SKILL.md` at the root of the extracted skill. Reload the agent. Do not put these files in the Obsidian plugins directory.
 
 - **nebulib-ingest** handles local PDFs and personal Zotero libraries.
-- **nebulib-ingest-nutstore** adds [Nutstore WebDAV setup and verification](../variants/nutstore/references/nutstore.md). Zotero manages uploads and synchronization.
+- **nebulib-ingest-nutstore** adds [Nutstore WebDAV setup and verification](../skills/variants/nutstore/references/nutstore.md). Zotero manages uploads and synchronization.
 
 In a dedicated Python 3.10+ environment, run `python -m pip install -r requirements.txt` inside the extracted folder. PyYAML reads note properties. pypdf extracts selectable PDF text. If extraction fails or pages contain no usable text, supply a checked transcription with `--text`. No OCR engine, model, API key or journal data subscription is included.
 
@@ -52,4 +52,4 @@ Check for duplicate records and confirm the destination vault and any Zotero col
 
 Online Zotero checks are optional and require a personal read-only key. See [Zotero setup](../skills/nebulib-ingest/references/zotero.md). Keep credentials outside your vault and chat. Confirm the scope of any data sent to a hosted agent. Verification receipts contain status only. Ingestion results and backup records can contain paper identifiers, excerpts, relative paths and hashes. Keep those files private.
 
-[Operations and recovery](../skills/nebulib-ingest/references/operation.md) · [Reading](../skills/nebulib-ingest/references/reading.md) · [Taxonomy wizard](../skills/nebulib-ingest/references/wizard.md) · [Classification](../skills/nebulib-ingest/references/classification.md) · [Example constellation data](../demo-vault/nebulib-data/constellations/v1.json)
+[Operations and recovery](../skills/nebulib-ingest/references/operation.md) · [Reading](../skills/nebulib-ingest/references/reading.md) · [Taxonomy wizard](../skills/nebulib-ingest/references/wizard.md) · [Classification](../skills/nebulib-ingest/references/classification.md) · [Example constellation data](../examples/demo-vault/nebulib-data/constellations/v1.json)

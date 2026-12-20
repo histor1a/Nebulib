@@ -14,7 +14,7 @@ import zipfile
 
 from tools.skill_package import BASE, package
 
-sys.path[:0] = [str(BASE / "skills/nebulib-ingest/scripts"), str(BASE / "variants/nutstore/scripts")]
+sys.path[:0] = [str(BASE / "skills/nebulib-ingest/scripts"), str(BASE / "skills/variants/nutstore/scripts")]
 import zotero_check as z
 import nutstore_check as dav
 

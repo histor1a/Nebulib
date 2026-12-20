@@ -165,13 +165,13 @@ class Ingestion(unittest.TestCase):
         self.assertEqual(len(members), 2)
 
     def test_real_cli_readonly_and_demo_validation(self):
-        for folder, expected in [(ROOT / "demo-vault", 0), (self.vault, 2)]:
+        for folder, expected in [(ROOT / "examples/demo-vault", 0), (self.vault, 2)]:
             cmd = [sys.executable, "-B", str(SKILL / "scripts/nebulib_cli.py"), "validate", "--vault", str(folder)]
             test = subprocess.run(cmd, cwd=self.root, capture_output=True, timeout=25)
             self.assertEqual(test.returncode, expected, (test.stdout, test.stderr))
             self.assertEqual(json.loads(test.stdout)["ready"], 10 if expected == 0 else 0)
         self.execute("validate", "--key", "DOESNOTEXIST", fail=True)
-        shutil.copytree(ROOT / "demo-vault", self.vault, dirs_exist_ok=True)
+        shutil.copytree(ROOT / "examples/demo-vault", self.vault, dirs_exist_ok=True)
         result = self.execute("enrich", "--key", "DEMO0003")
         self.assertEqual(result["items"][0]["references"], 2)
 
@@ -535,7 +535,7 @@ class Ingestion(unittest.TestCase):
         js = """
         const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
         const entry={exports:{}};
-        vm.runInNewContext(fs.readFileSync('plugin/main.js','utf8'), {
+        vm.runInNewContext(fs.readFileSync('src/main.js','utf8'), {
          module:entry,require:n=>n==='obsidian'?{Plugin:class{},ItemView:class{}}:
           n.startsWith('./')?{}:require(n)
         });

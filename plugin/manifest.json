@@ -1,9 +1,0 @@
-{
-  "id": "nebulib",
-  "name": "Nebulib",
-  "version": "0.7.39",
-  "minAppVersion": "1.7.2",
-  "description": "Explore a local map of your literature notes, follow citations and organize papers into clusters and constellations.",
-  "author": "historia",
-  "isDesktopOnly": true
-}

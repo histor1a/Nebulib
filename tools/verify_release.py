@@ -5,10 +5,9 @@ from skill_package import package
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-manifest = json.loads((root / 'plugin' / 'manifest.json').read_text(encoding='utf-8'))
 root_manifest_path = root / 'manifest.json'
-assert root_manifest_path.is_file(), 'Missing root manifest.json for Obsidian/BRAT distribution'
-assert json.loads(root_manifest_path.read_text(encoding='utf-8')) == manifest, 'Root manifest.json drifted from plugin/manifest.json'
+manifest = json.loads(root_manifest_path.read_text(encoding='utf-8'))
+assert not (root / 'src/manifest.json').exists(), 'Keep the plugin manifest at the repository root only'
 
 version = manifest['version']
 assert json.loads((root / 'versions.json').read_text(encoding='utf-8'))[version] == manifest['minAppVersion'], 'Compatibility map drift'
@@ -19,7 +18,7 @@ for name in ('main.js', 'manifest.json', 'styles.css'):
 
 with zipfile.ZipFile(root / 'release' / f'nebulib-{version}.zip') as archive:
     assert sorted(archive.namelist()) == ['main.js', 'manifest.json', 'styles.css'], 'Unexpected release content'
-    assert json.loads(archive.read('manifest.json'))['version'] == version
+    assert archive.read('manifest.json') == root_manifest_path.read_bytes(), 'Packaged manifest differs from root manifest'
     main = archive.read('main.js').decode('utf-8')
     assert "require('./nebulib-" not in main, 'Unbundled local module'
     for name in archive.namelist():
@@ -27,7 +26,7 @@ with zipfile.ZipFile(root / 'release' / f'nebulib-{version}.zip') as archive:
 print(f'Nebulib {version}: three-file package and root manifest validated')
 
 import hashlib
-demo = root / 'demo-vault'
+demo = root / 'examples/demo-vault'
 with zipfile.ZipFile(root / 'release' / f'nebulib-demo-{version}.zip') as archive:
     assert len(archive.namelist()) == 46
     for entry in archive.namelist():

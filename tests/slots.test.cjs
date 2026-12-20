@@ -1,7 +1,7 @@
-require('../plugin/nebulib-i18n').set('zh');
+require('../src/nebulib-i18n').set('zh');
 const test=require('node:test'),assert=require('node:assert/strict');
-const {reconcile,validate,point}=require('../plugin/nebulib-slots');
-const graph=require('../plugin/nebulib-graph');
+const {reconcile,validate,point}=require('../src/nebulib-slots');
+const graph=require('../src/nebulib-graph');
 test('4 to 5 to 12 classes preserve occupied slots, retirement and restart',()=>{
  const first=reconcile(['A','B','C','D']),five=reconcile(['E','D','C','B','A'],first),twelve=reconcile('ABCDEFGHIJKL'.split(''),five);
  for(const id of Object.keys(first.slots))assert.deepEqual(first.slots[id],twelve.slots[id]);

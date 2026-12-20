@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const locale = require('../plugin/nebulib-i18n');
-const graph = require('../plugin/nebulib-graph');
-const ui = require('../plugin/nebulib-ui');
+const locale = require('../src/nebulib-i18n');
+const graph = require('../src/nebulib-graph');
+const ui = require('../src/nebulib-ui');
 
 test('English is the default and switching preserves paper identity and metrics', () => {
   const journal = Object.freeze({impact: '3.2', cas: '二区', jcr: 'q1'});
@@ -28,10 +28,10 @@ test('English is the default and switching preserves paper identity and metrics'
 
 test('language changes persist only after successful saves', async () => {
   const module = {};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../plugin/main.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/main.js'), 'utf8'), {
     module, Buffer, require: id => id === 'obsidian'
       ? {Plugin: class {}, ItemView: class {}}
-      : id.startsWith('./') ? require('../plugin/' + id.slice(2)) : require(id)
+      : id.startsWith('./') ? require('../src/' + id.slice(2)) : require(id)
   });
   const plugin = new module.exports();
   plugin.settings = {language: 'en', researchTopic: '自定义'};

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {layout,relations,brightness,yearTargets,values}=require('../plugin/nebulib-graph');
+const {layout,relations,brightness,yearTargets,values}=require('../src/nebulib-graph');
 const note=(id,collection,year,extra={})=>({id,collection,year,title:id,doi:'10.1/'+id,references:[],state:{human:{},auto:{},rejected:{},memos:[]},...extra});
 test('a reference shared across partitions moves toward their actual intersection',()=>{
  const scene=layout([note('old','00 Overview',1982),note('a','01.1 A',2024,{references:['10.1/old','10.1/old']}),note('b','02.1 B',2025,{references:['https://doi.org/10.1/old']})]);
@@ -44,7 +44,7 @@ test('derived citations require extraction evidence and enter the real graph',()
 
 
 test('publication age reaches orange-red within decades, retains neutral unknowns and ignores domain',()=>{
- const {stellarColor}=require('../plugin/nebulib-graph');
+ const {stellarColor}=require('../src/nebulib-graph');
  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
  const fresh=rgb(stellarColor({year:2026},2026).halo);
  const old=stellarColor({year:1991},2026),rgbOld=rgb(old.halo),core=rgb(old.core);

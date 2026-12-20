@@ -25,14 +25,14 @@ def package(version, verify=False, *, nutstore=False, output=None):
     sources["LICENSE"] = BASE / "LICENSE"
     if nutstore:
         for name in ("scripts/nutstore_check.py", "references/nutstore.md"):
-            sources[name] = BASE / "variants/nutstore" / name
+            sources[name] = BASE / "skills/variants/nutstore" / name
     assert all(p.resolve() == p for p in sources.values())
     with zipfile.ZipFile(dest, "r" if verify else "w") as z:
         for name, path in sorted(sources.items()):
             entry = f"{folder}/{name}"
             body = path.read_bytes()
             if nutstore and name == "references/nutstore.md":
-                body = body.replace(b"../../../skills/nebulib-ingest/references/zotero.md", b"zotero.md")
+                body = body.replace(b"../../../nebulib-ingest/references/zotero.md", b"zotero.md")
             if nutstore and name == "references/operation.md":
                 body = body.replace(b"/nebulib-ingest/", b"/nebulib-ingest-nutstore/")
             if nutstore and name in ("SKILL.md", "agents/openai.yaml"):

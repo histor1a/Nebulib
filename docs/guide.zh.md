@@ -29,19 +29,19 @@
 ## 让分类跟着课题走
 
 - **星系**对应研究主题。没有自定义名称时显示分类主题，两处都留空时显示 Nebulib，点击黑洞即可命名。
-- **星团**是长期需要分开浏览的研究方向。先用少数样本文献试分。为每个方向写下名称、稳定代码、纳入条件和排除条件。可从[通用模板](../presets/general-academic/taxonomy.v1.json)复制到空库的 nebulib-data/taxonomy.v1.json 后修改。已有分类时先备份，保留正在使用的代码。自由输入的旧组名也要作为代码保留，否则无法匹配。
+- **星团**是长期需要分开浏览的研究方向。先用少数样本文献试分。为每个方向写下名称、稳定代码、纳入条件和排除条件。可从[通用模板](../examples/presets/general-academic/taxonomy.v1.json)复制到空库的 nebulib-data/taxonomy.v1.json 后修改。已有分类时先备份，保留正在使用的代码。自由输入的旧组名也要作为代码保留，否则无法匹配。
 - **星座**是星团内更具体的问题。例如在「理论与机制」下细分「网络增长模型」。仅提到网络的论文不自动加入。没有合适的星座就留在星团。
 - **待核归属**用于尚未判断或证据不足。「基础与共性」用于已经复核、确实跨方向的基础文献。不要把暂时拿不准的论文都放到共性区。
 
 ## 已有工作流如何对接
 
-有自己的入库脚本时，可直接生成 [README 所述文献笔记](zh.md)，写入带时区的 ingested_at。已有笔记无需再点 PDF 入库。把检索、抽取和模型建议留在上游，先让人确认分类与原文依据，再生成[分类侧录和星座目录](../demo-vault/nebulib-data/)。现有侧录优先，修改笔记后需重新核验。
+有自己的入库脚本时，可直接生成 [README 所述文献笔记](zh.md)，写入带时区的 ingested_at。已有笔记无需再点 PDF 入库。把检索、抽取和模型建议留在上游，先让人确认分类与原文依据，再生成[分类侧录和星座目录](../examples/demo-vault/nebulib-data/)。现有侧录优先，修改笔记后需重新核验。
 
-高级用户可参照[星座示例](../demo-vault/nebulib-data/constellations/v1.json)。每个分支指定 parent、definition、include、exclude。成员记录包含文献 id、源笔记原始字节的 SHA-256、角色、证据路径和原句。右键导入的文献 id 是对 pdf_sha256 的小写十六进制字符串再取 SHA-256 后的前 24 位。只有实际核对过原文，才可设置 evidence_verified。配套 Skill 可以根据你确认的规则维护星座目录。插件会复核成员的精读笔记摘要与摘录。
+高级用户可参照[星座示例](../examples/demo-vault/nebulib-data/constellations/v1.json)。每个分支指定 parent、definition、include、exclude。成员记录包含文献 id、源笔记原始字节的 SHA-256、角色、证据路径和原句。右键导入的文献 id 是对 pdf_sha256 的小写十六进制字符串再取 SHA-256 后的前 24 位。只有实际核对过原文，才可设置 evidence_verified。配套 Skill 可以根据你确认的规则维护星座目录。插件会复核成员的精读笔记摘要与摘录。
 
 ## 安装一次
 
-**两个版本任选一个**。标准版 [nebulib-ingest-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-0.7.39.zip) 面向本地 PDF 或 Zotero。坚果云版 [nebulib-ingest-nutstore-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-nutstore-0.7.39.zip) 包含标准功能，另有[个人库 WebDAV 引导和远端比对](../variants/nutstore/references/nutstore.md)。使用后者时，下文目录名和技能名改为 `nebulib-ingest-nutstore`。不要同时启用两版。
+**两个版本任选一个**。标准版 [nebulib-ingest-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-0.7.39.zip) 面向本地 PDF 或 Zotero。坚果云版 [nebulib-ingest-nutstore-0.7.39.zip](https://github.com/histor1a/Nebulib/releases/download/0.7.39/nebulib-ingest-nutstore-0.7.39.zip) 包含标准功能，另有[个人库 WebDAV 引导和远端比对](../skills/variants/nutstore/references/nutstore.md)。使用后者时，下文目录名和技能名改为 `nebulib-ingest-nutstore`。不要同时启用两版。
 
 **仅在线核验题录时需要自己的 Zotero Web API Key 和数字 User ID**，见[账号设置](../skills/nebulib-ingest/references/zotero.md)。本地模式和示例无需联网。坚果云版另用个人应用密码。密钥只在本机配置，不要发送给 Agent。工具通过 Zotero 桌面端登记，脚本只读核验，无后台上传。
 

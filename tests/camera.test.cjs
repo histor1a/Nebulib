@@ -1,12 +1,12 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {constrainCamera}=require('../plugin/nebulib-graph');
+const {constrainCamera}=require('../src/nebulib-graph');
 function inside(c,w,h){assert.ok(-w/(2*c.z)-c.x>=-1396-1e-8);assert.ok(w/(2*c.z)-c.x<=1396+1e-8);assert.ok(-h/(2*c.z)-c.y>=-1146-1e-8);assert.ok(h/(2*c.z)-c.y<=1146+1e-8);}
 test('pan and zoom extremes cannot reveal a world edge',()=>{for(const [w,h] of [[1600,900],[400,1100],[3200,700]])for(const z of [.001,.18,.6,4,12])for(const x of [-1e6,0,1e6])for(const y of [-1e6,0,1e6])inside(constrainCamera({x,y,z},w,h),w,h);});
 test('camera constraints preserve an interior view and clamp after resizing',()=>{assert.deepEqual(constrainCamera({x:80,y:-60,z:1.2},900,700),{x:80,y:-60,z:1.2});const small=constrainCamera({x:900,y:700,z:.4},400,300);inside(constrainCamera(small,2000,1300),2000,1300);});
 test('constrained interpolated camera frames stay within the painted world',()=>{const a=constrainCamera({x:-1000,y:900,z:.2},1200,900),b=constrainCamera({x:1000,y:-900,z:4},1200,900);for(let t=0;t<=1;t+=.025)inside(constrainCamera({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t},1200,900),1200,900);});
 
-const {overviewFrame}=require('../plugin/nebulib-sky');
+const {overviewFrame}=require('../src/nebulib-sky');
 test('overview includes asymmetric outliers at both ends of the slow rotation',()=>{
  const sample=Object.freeze([[-271,-251],[80,312],[761,220],[903,71],[-382,41]].map(([x,y])=>Object.freeze({x,y})));
  for(const [w,h,inset] of [[860,930,245],[1260,800,218],[1630,940,265],[1540,960,0]]){
@@ -39,7 +39,7 @@ test('space for the actual type key and bottom controls survives a complete turn
  }
 });
 test('the new gas texture follows the classic travelling wave at twice the sampling resolution',()=>{
- const {cloudWave}=require('../plugin/nebulib-sky');
+ const {cloudWave}=require('../src/nebulib-sky');
  for(const time of [0,1250,6000,16000])for(const phase of [0,.3,2.5,5.1]){
   const t=time*.00042;
   for(let i=0;i<32;i++){

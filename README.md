@@ -75,6 +75,8 @@ Right-click a PDF in the file explorer to create a record. For existing Markdown
 <details>
 <summary>Build and test from source</summary>
 
+The plugin source lives in `src/`. The build copies the root `manifest.json` into the plugin package. The [demo vault](examples/demo-vault/) and [classification presets](examples/presets/) live in `examples/`. The [standard skill](skills/nebulib-ingest/) and [Nutstore extension](skills/variants/nutstore/) share the same packaging tools.
+
 Use Python 3.10+ and Node.js 22+ with LF line endings. From the repository root, in an isolated Python environment, run
 
 ```sh
@@ -86,7 +88,7 @@ node --test
 python -B -X utf8 -m unittest discover -s tests
 ```
 
-The build writes to `release/` and packages the contents of `demo-vault/`. Keep personal material out of that directory. PyMuPDF is not required by the plugin or either skill.
+The build writes to `release/` and packages the contents of `examples/demo-vault/`. Keep personal material out of that directory. PyMuPDF is not required by the plugin or either skill.
 
 </details>
 

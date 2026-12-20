@@ -55,7 +55,7 @@ tags: [reading]
 
 手工建笔记时至少填写 zotero_key、doi、author 中的一项。插件按 Zotero 键、转小写的 DOI、笔记路径依次选择身份标识。同一标识只显示一次。只靠路径识别时，改名或移动会改变身份。
 
-- 普通笔记可直接搜索。分团和引用数据可以由配套 Skill 准备，插件本身不会自动分析全文或同步 Zotero。参考 [示例数据](../demo-vault/nebulib-data/) 和 [分类模板](../presets/general-academic/taxonomy.v1.json)。笔记内容变化会使原有分类哈希失效。
+- 普通笔记可直接搜索。分团和引用数据可以由配套 Skill 准备，插件本身不会自动分析全文或同步 Zotero。参考 [示例数据](../examples/demo-vault/nebulib-data/) 和 [分类模板](../examples/presets/general-academic/taxonomy.v1.json)。笔记内容变化会使原有分类哈希失效。
 - fulltext 存放只读 Markdown 全文，笔记里用 fulltext_path 指向库内文件。reports 存放简报。nebulib-data 保存分类、布局、标签、关系和简记，请一同备份。请勿使用以点开头的隐藏数据目录。
 - 在阅读器中保存正文编辑会写回原笔记。点击 Zotero 链接会尝试打开本机客户端。
 - 禁用插件后可移除插件目录。原笔记和 nebulib-data 会保留。
@@ -149,7 +149,7 @@ python -m pip install -r skills/nebulib-ingest/requirements.txt
 python -B -X utf8 -m unittest discover -s tests
 ```
 
-插件、示例库和可选技能分别输出到 release/。打包脚本会读取 demo-vault，请勿向发行用的示例目录添加个人内容。
+插件、示例库和可选技能分别输出到 release/。打包脚本会读取 examples/demo-vault，请勿向发行用的示例目录添加个人内容。
 
 </details>
 

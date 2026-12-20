@@ -5,7 +5,7 @@ import json
 import zipfile
 from skill_package import package
 root = Path(__file__).resolve().parents[1]
-src = root / 'plugin'
+src = root / 'src'
 out = root / 'release' / 'nebulib'
 out.mkdir(parents=True, exist_ok=True)
 main = (src / 'main.js').read_text(encoding='utf-8')
@@ -25,9 +25,10 @@ lang = (src / 'nebulib-i18n.js').read_text(encoding='utf-8')
 main = main.replace("require('./nebulib-i18n')", "sharedLocale")
 main = "const sharedLocale=(()=>{const module={exports:{}};\n" + lang + "\nreturn module.exports;})();\n" + main
 (out / 'main.js').write_bytes(main.encode('utf-8'))
-for name in ('manifest.json', 'styles.css'):
-    shutil.copy2(src / name, out / name)
-version = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['version']
+manifest = root / 'manifest.json'
+shutil.copy2(manifest, out / 'manifest.json')
+shutil.copy2(src / 'styles.css', out / 'styles.css')
+version = json.loads(manifest.read_text(encoding='utf-8'))['version']
 with zipfile.ZipFile(root / 'release' / f'nebulib-{version}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
     for name in ('main.js', 'manifest.json', 'styles.css'):
         info = zipfile.ZipInfo(name)
@@ -39,7 +40,7 @@ print(package(version, nutstore=True))
 
 # Package only the synthetic example and the same three plugin files.
 with zipfile.ZipFile(root / 'release' / f'nebulib-demo-{version}.zip', 'w') as archive:
-    demo = root / 'demo-vault'
+    demo = root / 'examples/demo-vault'
     entries = {}
     for pattern in ('literature/*.md', 'fulltext/*.md', 'reports/*.md',
                     'nebulib-data/taxonomy.v1.json', 'nebulib-data/constellations/v1.json', 'nebulib-data/classification-v4/*.json',
